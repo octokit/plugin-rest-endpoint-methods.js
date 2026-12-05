@@ -1,5 +1,4 @@
 ---
-
 name: List selected repositories for an organization variable
 example: octokit.rest.agents.listSelectedReposForOrgVariable({ org, name })
 route: GET /orgs/{org}/agents/variables/{name}/repositories

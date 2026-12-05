@@ -1,5 +1,4 @@
 ---
-
 name: List repository secrets
 example: octokit.rest.agents.listRepoSecrets({ owner, repo })
 route: GET /repos/{owner}/{repo}/agents/secrets

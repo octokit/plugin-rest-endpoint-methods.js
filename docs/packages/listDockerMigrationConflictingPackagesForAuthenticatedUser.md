@@ -1,5 +1,4 @@
 ---
-
 name: Get list of conflicting packages during Docker migration for authenticated-user
 example: octokit.rest.packages.listDockerMigrationConflictingPackagesForAuthenticatedUser()
 route: GET /user/docker/conflicts

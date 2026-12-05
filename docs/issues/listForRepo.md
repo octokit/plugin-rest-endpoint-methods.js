@@ -1,5 +1,4 @@
 ---
-
 name: List repository issues
 example: octokit.rest.issues.listForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/issues

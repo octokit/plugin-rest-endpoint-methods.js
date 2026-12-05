@@ -1,5 +1,4 @@
 ---
-
 name: Update a code security configuration
 example: octokit.rest.codeSecurity.updateConfiguration({ org, configuration_id, secret_scanning_delegated_bypass_options.reviewers[].reviewer_id, secret_scanning_delegated_bypass_options.reviewers[].reviewer_type })
 route: PATCH /orgs/{org}/code-security/configurations/{configuration_id}

@@ -1,5 +1,4 @@
 ---
-
 name: Update a Dependabot alert
 example: octokit.rest.dependabot.updateAlert({ owner, repo, alert_number })
 route: PATCH /repos/{owner}/{repo}/dependabot/alerts/{alert_number}

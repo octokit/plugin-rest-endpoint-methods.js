@@ -1,5 +1,4 @@
 ---
-
 name: Get a code quality finding
 example: octokit.rest.codeQuality.getFinding({ owner, repo, finding_number })
 route: GET /repos/{owner}/{repo}/code-quality/findings/{finding_number}

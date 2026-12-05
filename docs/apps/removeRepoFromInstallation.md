@@ -1,5 +1,4 @@
 ---
-
 name: Remove a repository from an app installation
 example: octokit.rest.apps.removeRepoFromInstallation({ installation_id, repository_id })
 route: DELETE /user/installations/{installation_id}/repositories/{repository_id}
@@ -13,7 +12,7 @@ type: API method
 
 Remove a single repository from an installation. The authenticated user must have admin access to the repository. The installation must have the `repository_selection` of `selected`.
 
-This endpoint only works for PATs (classic) with the `repo` scope.
+To use a PAT (classic) with this endpoint, the `repo` scope is required
 
 ```js
 octokit.rest.apps.removeRepoFromInstallation({

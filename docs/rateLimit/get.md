@@ -1,5 +1,4 @@
 ---
-
 name: Get rate limit status for the authenticated user
 example: octokit.rest.rateLimit.get()
 route: GET /rate_limit

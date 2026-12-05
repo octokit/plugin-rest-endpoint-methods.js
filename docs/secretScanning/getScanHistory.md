@@ -1,5 +1,4 @@
 ---
-
 name: Get secret scanning scan history for a repository
 example: octokit.rest.secretScanning.getScanHistory({ owner, repo })
 route: GET /repos/{owner}/{repo}/secret-scanning/scan-history

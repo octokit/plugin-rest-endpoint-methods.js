@@ -1,5 +1,4 @@
 ---
-
 name: Bulk delete repository custom patterns
 example: octokit.rest.secretScanning.bulkDeleteRepoCustomPatterns({ owner, repo, patterns, patterns[].pattern_id })
 route: DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns
@@ -11,7 +10,9 @@ type: API method
 
 Bulk deletes secret scanning custom patterns for a repository.
 
-OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+Fine-grained access tokens require the `administration:write` repository permission.
 
 ```js
 octokit.rest.secretScanning.bulkDeleteRepoCustomPatterns({

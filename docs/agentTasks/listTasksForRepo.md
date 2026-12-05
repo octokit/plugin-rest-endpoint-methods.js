@@ -1,5 +1,4 @@
 ---
-
 name: List tasks for repository
 example: octokit.rest.agentTasks.listTasksForRepo({ owner, repo })
 route: GET /agents/repos/{owner}/{repo}/tasks

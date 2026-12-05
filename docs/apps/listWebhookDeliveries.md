@@ -1,5 +1,4 @@
 ---
-
 name: List deliveries for an app webhook
 example: octokit.rest.apps.listWebhookDeliveries()
 route: GET /app/hook/deliveries

@@ -1,5 +1,4 @@
 ---
-
 name: List code scanning alerts for an organization
 example: octokit.rest.codeScanning.listAlertsForOrg({ org })
 route: GET /orgs/{org}/code-scanning/alerts

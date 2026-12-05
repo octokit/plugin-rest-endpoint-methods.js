@@ -1,5 +1,4 @@
 ---
-
 name: List secret scanning alerts for a repository
 example: octokit.rest.secretScanning.listAlertsForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/secret-scanning/alerts

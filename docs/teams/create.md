@@ -1,5 +1,4 @@
 ---
-
 name: Create a team
 example: octokit.rest.teams.create({ org, name })
 route: POST /orgs/{org}/teams

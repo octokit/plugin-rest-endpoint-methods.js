@@ -1,5 +1,4 @@
 ---
-
 name: Get billing AI credit usage report for a user
 example: octokit.rest.billing.getGithubBillingAiCreditUsageReportUser({ username })
 route: GET /users/{username}/settings/billing/ai_credit/usage

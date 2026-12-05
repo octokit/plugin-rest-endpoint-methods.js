@@ -1,5 +1,4 @@
 ---
-
 name: Delete a repository secret
 example: octokit.rest.agents.deleteRepoSecret({ owner, repo, secret_name })
 route: DELETE /repos/{owner}/{repo}/agents/secrets/{secret_name}

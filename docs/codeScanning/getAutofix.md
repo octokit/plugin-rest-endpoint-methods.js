@@ -1,5 +1,4 @@
 ---
-
 name: Get the status of an autofix for a code scanning alert
 example: octokit.rest.codeScanning.getAutofix({ owner, repo, alert_number })
 route: GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix

@@ -1,5 +1,4 @@
 ---
-
 name: Get stargazer count
 example: octokit.rest.activity.getStargazerCountForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/stargazers/count

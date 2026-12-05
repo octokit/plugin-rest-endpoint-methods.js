@@ -262,6 +262,19 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * Create an Actions policy for an organization.
+     * Omitting `workflow_path` targets all workflows without storing an explicit condition.
+     */
+    createOrgActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["createOrgActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["createOrgActionsPolicy"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Creates an organization variable that you can reference in a GitHub Actions workflow.
      *
      * Authenticated users must have collaborator access to a repository to create, update, or read variables.
@@ -361,6 +374,19 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["createRemoveTokenForRepo"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["createRemoveTokenForRepo"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Create an Actions policy for a repository.
+     * Omitting `workflow_path` targets all workflows without storing an explicit condition.
+     */
+    createRepoActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["createRepoActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["createRepoActionsPolicy"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -511,6 +537,18 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * Delete an Actions policy for an organization.
+     */
+    deleteOrgActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["deleteOrgActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["deleteOrgActionsPolicy"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Deletes a secret in an organization using the secret name.
      *
      * Authenticated users must have collaborator access to a repository to create, update, or read secrets.
@@ -538,6 +576,18 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["deleteOrgVariable"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["deleteOrgVariable"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Delete an Actions policy for a repository.
+     */
+    deleteRepoActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["deleteRepoActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["deleteRepoActionsPolicy"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -692,6 +742,26 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["downloadJobLogsForWorkflowRun"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["downloadJobLogsForWorkflowRun"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link expires after
+     * 1 minute. Look for `Location:` in the response header to find the URL for the download.
+     *
+     * This endpoint is intended for selective retrieval of one step. To download complete job logs, use the
+     * [job logs endpoint](https://docs.github.com/rest/actions/workflow-jobs#download-job-logs-for-a-workflow-run).
+     *
+     * Anyone with read access to the repository can use this endpoint.
+     *
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     */
+    downloadStepLogsForWorkflowRunJob: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["downloadStepLogsForWorkflowRunJob"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["downloadStepLogsForWorkflowRunJob"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -1265,6 +1335,30 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * List all Actions policies for an organization.
+     */
+    getOrgActionsPolicies: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getOrgActionsPolicies"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getOrgActionsPolicies"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Get a specific Actions policy for an organization.
+     */
+    getOrgActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getOrgActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getOrgActionsPolicy"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Gets your public key, which you need to encrypt secrets. You need to
      * encrypt a secret before you can create or update secrets.
      *
@@ -1325,6 +1419,30 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["getPendingDeploymentsForRun"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["getPendingDeploymentsForRun"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * List all Actions policies for a repository.
+     */
+    getRepoActionsPolicies: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getRepoActionsPolicies"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getRepoActionsPolicies"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Get a specific Actions policy for a repository.
+     */
+    getRepoActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getRepoActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getRepoActionsPolicy"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -1403,6 +1521,40 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["getReviewsForRun"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["getReviewsForRun"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version
+     * and the dates when registration and runtime support will end.
+     *
+     * Authenticated users must have admin access to the organization to use this endpoint.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     */
+    getRunnerVersionDeprecationForOrg: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getRunnerVersionDeprecationForOrg"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getRunnerVersionDeprecationForOrg"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version
+     * and the dates when registration and runtime support will end.
+     *
+     * Authenticated users must have admin access to the repository to use this endpoint.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     */
+    getRunnerVersionDeprecationForRepo: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["getRunnerVersionDeprecationForRepo"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["getRunnerVersionDeprecationForRepo"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -1503,7 +1655,7 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
-     * > [!WARNING]  
+     * > [!WARNING]
      * > This endpoint is in the process of closing down. Refer to "[Actions Get workflow usage and Get workflow run usage endpoints closing down](https://github.blog/changelog/2025-02-02-actions-get-workflow-usage-and-get-workflow-run-usage-endpoints-closing-down/)" for more information.
      *
      * Gets the number of billable minutes and total run time for a specific workflow run. Billable minutes only apply to workflows in private repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in milliseconds. Any job re-runs are also included in the usage. The usage does not include the multiplier for macOS and Windows runners and is not rounded up to the nearest whole minute. For more information, see "[Managing billing for GitHub Actions](https://docs.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions)".
@@ -1522,7 +1674,7 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
-     * > [!WARNING]  
+     * > [!WARNING]
      * > This endpoint is in the process of closing down. Refer to "[Actions Get workflow usage and Get workflow run usage endpoints closing down](https://github.blog/changelog/2025-02-02-actions-get-workflow-usage-and-get-workflow-run-usage-endpoints-closing-down/)" for more information.
      *
      * Gets the number of billable minutes used by a specific workflow during the current billing cycle. Billable minutes only apply to workflows in private repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in milliseconds. Any job re-runs are also included in the usage. The usage does not include the multiplier for macOS and Windows runners and is not rounded up to the nearest whole minute. For more information, see "[Managing billing for GitHub Actions](https://docs.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions)".
@@ -2544,6 +2696,19 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * Update an Actions policy for an organization.
+     * Omitting `workflow_path` preserves the policy's existing workflow targeting.
+     */
+    updateOrgActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["updateOrgActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["updateOrgActionsPolicy"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Updates an organization variable that you can reference in a GitHub Actions workflow.
      *
      * Authenticated users must have collaborator access to a repository to create, update, or read variables.
@@ -2555,6 +2720,19 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["actions"]["updateOrgVariable"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["actions"]["updateOrgVariable"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Update an Actions policy for a repository.
+     * Omitting `workflow_path` preserves the policy's existing workflow targeting.
+     */
+    updateRepoActionsPolicy: {
+      (
+        params?: RestEndpointMethodTypes["actions"]["updateRepoActionsPolicy"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["actions"]["updateRepoActionsPolicy"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -2656,6 +2834,18 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["activity"]["getStargazerCountForRepo"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["activity"]["getStargazerCountForRepo"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the repository's creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces one continuous series. Weeks without stars contain zero counts. Week and day boundaries are not guaranteed to align with UTC. The `days` array contains the number of stars created on each day of the week, starting on Sunday.
+     */
+    getStargazerHistoryForRepo: {
+      (
+        params?: RestEndpointMethodTypes["activity"]["getStargazerHistoryForRepo"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["activity"]["getStargazerHistoryForRepo"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -2850,6 +3040,8 @@ export type RestEndpointMethods = {
     };
     /**
      * Lists repositories a user has starred.
+     *
+     * If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint returns an empty list unless the request is authenticated as that user. A request authenticated as the specified user returns starred repositories visible to the token even if the token has no OAuth scopes.
      *
      * This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
      *
@@ -3665,8 +3857,6 @@ export type RestEndpointMethods = {
   apps: {
     /**
      * Add a single repository to an installation. The authenticated user must have admin access to the repository.
-     *
-     * This endpoint only works for PATs (classic) with the `repo` scope.
      * @deprecated octokit.rest.apps.addRepoToInstallation() has been renamed to octokit.rest.apps.addRepoToInstallationForAuthenticatedUser() (2021-10-05)
      */
     addRepoToInstallation: {
@@ -3680,8 +3870,6 @@ export type RestEndpointMethods = {
     };
     /**
      * Add a single repository to an installation. The authenticated user must have admin access to the repository.
-     *
-     * This endpoint only works for PATs (classic) with the `repo` scope.
      */
     addRepoToInstallationForAuthenticatedUser: {
       (
@@ -4088,7 +4276,7 @@ export type RestEndpointMethods = {
     /**
      * Remove a single repository from an installation. The authenticated user must have admin access to the repository. The installation must have the `repository_selection` of `selected`.
      *
-     * This endpoint only works for PATs (classic) with the `repo` scope.
+     * To use a PAT (classic) with this endpoint, the `repo` scope is required
      * @deprecated octokit.rest.apps.removeRepoFromInstallation() has been renamed to octokit.rest.apps.removeRepoFromInstallationForAuthenticatedUser() (2021-10-05)
      */
     removeRepoFromInstallation: {
@@ -4103,7 +4291,7 @@ export type RestEndpointMethods = {
     /**
      * Remove a single repository from an installation. The authenticated user must have admin access to the repository. The installation must have the `repository_selection` of `selected`.
      *
-     * This endpoint only works for PATs (classic) with the `repo` scope.
+     * To use a PAT (classic) with this endpoint, the `repo` scope is required
      */
     removeRepoFromInstallationForAuthenticatedUser: {
       (
@@ -4840,6 +5028,38 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * Gets whether AI Scan is enabled for a repository.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+     */
+    getAiScanEnablement: {
+      (
+        params?: RestEndpointMethodTypes["codeScanning"]["getAiScanEnablement"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["codeScanning"]["getAiScanEnablement"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets the AI Scan setting stored on an organization.
+     *
+     * The response reports the value stored on the organization. Organization respects enterprise policy.
+     *
+     * The authenticated user must be an owner or security manager for the organization to use this endpoint.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security managers need `write:org`.
+     */
+    getAiScanEnablementForOrg: {
+      (
+        params?: RestEndpointMethodTypes["codeScanning"]["getAiScanEnablementForOrg"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["codeScanning"]["getAiScanEnablementForOrg"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Gets a single code scanning alert.
      *
      * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
@@ -5077,6 +5297,36 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * Updates whether AI Scan is enabled for a repository.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+     */
+    updateAiScanEnablement: {
+      (
+        params?: RestEndpointMethodTypes["codeScanning"]["updateAiScanEnablement"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["codeScanning"]["updateAiScanEnablement"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Updates the AI Scan setting stored on an organization.
+     *
+     * The organization respects the enterprise policy, so enabling is rejected when the enterprise disallows AI Scan.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security managers need `write:org`.
+     */
+    updateAiScanEnablementForOrg: {
+      (
+        params?: RestEndpointMethodTypes["codeScanning"]["updateAiScanEnablementForOrg"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["codeScanning"]["updateAiScanEnablementForOrg"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * Updates the status of a single code scanning alert.
      * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
@@ -5157,7 +5407,11 @@ export type RestEndpointMethods = {
      *
      * The authenticated user must be an administrator or security manager for the organization to use this endpoint.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Directly applying an enterprise-enforced configuration also requires permission to manage the enterprise's code security settings. Without it, the request returns `403` and no repositories change.
+     *
+     * When applying a different configuration, repositories with active enterprise-enforced attachments are skipped unless the authenticated user can manage the enterprise's code security settings; the remaining repositories are updated. The request still returns `202` if every repository is skipped.
+     *
+     * OAuth app tokens and classic PATs require the `write:org` scope. Directly applying an enterprise-enforced configuration also requires `admin:enterprise` and is not supported by fine-grained PATs or GitHub App access tokens.
      */
     attachConfiguration: {
       (
@@ -5260,7 +5514,9 @@ export type RestEndpointMethods = {
      *
      * The authenticated user must be an administrator or security manager for the organization to use this endpoint.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Repositories with active enterprise-enforced attachments are skipped unless the authenticated user can manage the enterprise's code security settings; the rest are detached. Inactive enterprise-enforced attachments, such as failed attachments, are detached. The request still returns `204` if every repository is skipped.
+     *
+     * OAuth app tokens and classic PATs require the `write:org` scope. Managing enterprise-enforced configurations also requires `admin:enterprise` and is not supported by fine-grained PATs or GitHub App access tokens.
      */
     detachConfiguration: {
       (
@@ -5420,9 +5676,11 @@ export type RestEndpointMethods = {
      *
      * This configuration will be applied to the matching repository type (all, none, public, private and internal) by default when they are created.
      *
-     * The authenticated user must be an administrator or security manager for the organization to use this endpoint.
+     * The authenticated user must be an administrator or security manager for the organization to use this endpoint. Setting an enterprise-enforced configuration as the default also requires permission to manage the enterprise's code security settings.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * A default set with this endpoint is an organization default, even if the configuration is owned or enforced by the enterprise. An enterprise-enforced configuration set as an enterprise-level default for the same repository visibility takes precedence.
+     *
+     * OAuth app tokens and classic PATs require the `write:org` scope; setting an enterprise-enforced configuration as the default also requires `admin:enterprise`. Fine-grained PATs and GitHub App access tokens cannot perform that action.
      */
     setConfigurationAsDefault: {
       (
@@ -7118,6 +7376,8 @@ export type RestEndpointMethods = {
      * Unauthorized users will not see the existence of this endpoint.
      *
      * This operation supports both server-to-server and user-to-server access.
+     *
+     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      */
     setRepositoryAccessDefaultLevel: {
       (
@@ -7203,6 +7463,8 @@ export type RestEndpointMethods = {
      * >    This operation supports both server-to-server and user-to-server access.
      * Unauthorized users will not see the existence of this endpoint.
      *
+     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     *
      * **Example request body:**
      * ```json
      * {
@@ -7251,18 +7513,6 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
-     * Exports the software bill of materials (SBOM) for a repository in SPDX JSON format.
-     */
-    exportSbom: {
-      (
-        params?: RestEndpointMethodTypes["dependencyGraph"]["exportSbom"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["dependencyGraph"]["exportSbom"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
      * Fetches a previously generated software bill of materials (SBOM) for a repository.
      * When the SBOM is ready, the response is a 302 redirect to a temporary download URL for the SBOM in SPDX JSON format.
      * The generated SBOM report may be retained for up to one week from the original request.
@@ -7298,216 +7548,6 @@ export type RestEndpointMethods = {
       (
         params?: RestEndpointMethodTypes["emojis"]["get"]["parameters"],
       ): Promise<RestEndpointMethodTypes["emojis"]["get"]["response"]>;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-  };
-  enterpriseTeamMemberships: {
-    /**
-     * Add a team member to an enterprise team.
-     */
-    add: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["add"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["add"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Add multiple team members to an enterprise team.
-     */
-    bulkAdd: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["bulkAdd"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["bulkAdd"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Remove multiple team members from an enterprise team.
-     */
-    bulkRemove: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["bulkRemove"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["bulkRemove"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Returns whether the user is a member of the enterprise team.
-     */
-    get: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["get"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["get"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Lists all team members in an enterprise team.
-     */
-    list: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["list"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["list"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Remove membership of a specific user from a particular team in an enterprise.
-     */
-    remove: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamMemberships"]["remove"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamMemberships"]["remove"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-  };
-  enterpriseTeamOrganizations: {
-    /**
-     * Assign an enterprise team to an organization.
-     */
-    add: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["add"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["add"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Assign an enterprise team to multiple organizations.
-     */
-    bulkAdd: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["bulkAdd"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["bulkAdd"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Unassign an enterprise team from multiple organizations.
-     */
-    bulkRemove: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["bulkRemove"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["bulkRemove"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Unassign an enterprise team from an organization.
-     */
-    delete: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["delete"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["delete"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Check if an enterprise team is assigned to an organization
-     */
-    getAssignment: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["getAssignment"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["getAssignment"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Get all organizations assigned to an enterprise team
-     */
-    getAssignments: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeamOrganizations"]["getAssignments"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeamOrganizations"]["getAssignments"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-  };
-  enterpriseTeams: {
-    /**
-     * To create an enterprise team, the authenticated user must be an owner of the enterprise.
-     */
-    create: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeams"]["create"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeams"]["create"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * To delete an enterprise team, the authenticated user must be an enterprise owner.
-     *
-     * If you are an enterprise owner, deleting an enterprise team will delete all of its IdP mappings as well.
-     */
-    delete: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeams"]["delete"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeams"]["delete"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * Gets a team using the team's slug. To create the slug, GitHub replaces special characters in the name string, changes all words to lowercase, and replaces spaces with a `-` separator and adds the "ent:" prefix. For example, "My TEam Näme" would become `ent:my-team-name`.
-     */
-    get: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeams"]["get"]["parameters"],
-      ): Promise<RestEndpointMethodTypes["enterpriseTeams"]["get"]["response"]>;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * List all teams in the enterprise for the authenticated user
-     */
-    list: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeams"]["list"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeams"]["list"]["response"]
-      >;
-      defaults: RequestInterface["defaults"];
-      endpoint: EndpointInterface<{ url: string }>;
-    };
-    /**
-     * To edit a team, the authenticated user must be an enterprise owner.
-     */
-    update: {
-      (
-        params?: RestEndpointMethodTypes["enterpriseTeams"]["update"]["parameters"],
-      ): Promise<
-        RestEndpointMethodTypes["enterpriseTeams"]["update"]["response"]
-      >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
     };
@@ -8453,6 +8493,27 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * You can use the REST API to mark an issue as related to another issue.
+     *
+     * Creating content too quickly using this endpoint may result in secondary rate limiting.
+     * For more information, see [Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)
+     * and [Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api).
+     *
+     * This endpoint supports the following custom media types. For more information, see [Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).
+     *
+     * - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown. Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+     */
+    addRelatesTo: {
+      (
+        params?: RestEndpointMethodTypes["issues"]["addRelatesTo"]["parameters"],
+      ): Promise<RestEndpointMethodTypes["issues"]["addRelatesTo"]["response"]>;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * You can use the REST API to add sub-issues to issues.
      *
      * Creating content too quickly using this endpoint may result in secondary rate limiting.
@@ -9010,6 +9071,25 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * You can use the REST API to list the issues that are related to an issue.
+     *
+     * This endpoint supports the following custom media types. For more information, see [Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).
+     *
+     * - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown. Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+     */
+    listRelatesTo: {
+      (
+        params?: RestEndpointMethodTypes["issues"]["listRelatesTo"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["issues"]["listRelatesTo"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
      * You can use the REST API to list the sub-issues on an issue.
      *
      * This endpoint supports the following custom media types. For more information, see [Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).
@@ -9128,6 +9208,29 @@ export type RestEndpointMethods = {
       (
         params?: RestEndpointMethodTypes["issues"]["removeLabel"]["parameters"],
       ): Promise<RestEndpointMethodTypes["issues"]["removeLabel"]["response"]>;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * You can use the REST API to remove a 'relates to' relationship between two issues.
+     *
+     * Removing content too quickly using this endpoint may result in secondary rate limiting.
+     * For more information, see [Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)
+     * and [Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api).
+     *
+     * This endpoint supports the following custom media types. For more information, see [Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).
+     *
+     * - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown. Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+     */
+    removeRelatesTo: {
+      (
+        params?: RestEndpointMethodTypes["issues"]["removeRelatesTo"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["issues"]["removeRelatesTo"]["response"]
+      >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
     };
@@ -10145,6 +10248,109 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["orgs"]["enableSelectedRepositoryImmutableReleasesOrganization"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["orgs"]["enableSelectedRepositoryImmutableReleasesOrganization"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Create new or update existing external custom property values for repositories in a batch that belong to an organization.
+     * Each target repository will have its external custom property values updated to match the values provided in the request.
+     *
+     * A maximum of 30 repositories can be updated in a single request.
+     *
+     * Using a value of `null` for an external custom property will remove or 'unset' the property value from the repository.
+     *
+     * To use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:write` permission.
+     */
+    externalPropertiesForReposCreateOrUpdateOrganizationValues: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposCreateOrUpdateOrganizationValues"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposCreateOrUpdateOrganizationValues"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Create new or update existing external custom property values for a single named property across repositories that belong to an organization.
+     *
+     * Up to 100 repository values can be updated in a single request. Repositories not included in the request are left unchanged.
+     *
+     * Using a value of `null` for a repository will remove or 'unset' the property value for that repository. A request that only contains `null` values for a property that does not yet exist is a no-op.
+     *
+     * To use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:write` permission.
+     */
+    externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Removes all external custom property values for a specified property name across all repositories that belong to an organization.
+     *
+     * To use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:write` permission.
+     */
+    externalPropertiesForReposDeleteOrganizationValues: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposDeleteOrganizationValues"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposDeleteOrganizationValues"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets the registered GitHub App installations used to read and write external custom properties for an organization.
+     *
+     * A GitHub App installation token will only be able to see its own registration info, whereas an authenticated user will be able to see all registrations for the organization.
+     *
+     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin` permission.
+     */
+    externalPropertiesForReposGetOrganizationAppInstallations: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposGetOrganizationAppInstallations"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposGetOrganizationAppInstallations"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Gets all external custom properties defined for the authenticated GitHub App installation on an organization.
+     *
+     * To use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read` permission.
+     */
+    externalPropertiesForReposGetOrganizationDefinitions: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposGetOrganizationDefinitions"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposGetOrganizationDefinitions"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Registers a GitHub App installation so it can read and write external custom properties for an organization, and assigns it a display name.
+     *
+     * The display name must be 1 to 15 characters and contain only letters and numbers. Capitalization is preserved as entered.
+     *
+     * An app installation can only be registered once, and its display name can't be changed afterward. Calling with an app installation that has already been registered returns a `422` response with an `already_exists` error code for `installation_id`. If the display name is already in use by another app installation in the organization, the response is `422` with an `already_exists` error code for `display_name`. An invalid display name also returns `422`.
+     *
+     * The app installation being registered must have write or admin permission for organization external custom properties for repositories. If it doesn't, the response is `422`. This is the permission of the installation being registered, which isn't necessarily the caller.
+     *
+     * Uninstalling the GitHub App unregisters it, and removes the external custom properties it created.
+     *
+     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin` permission.
+     */
+    externalPropertiesForReposRegisterOrganizationAppInstallation: {
+      (
+        params?: RestEndpointMethodTypes["orgs"]["externalPropertiesForReposRegisterOrganizationAppInstallation"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["orgs"]["externalPropertiesForReposRegisterOrganizationAppInstallation"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -12237,7 +12443,13 @@ export type RestEndpointMethods = {
     /**
      * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the merge was requested.
      *
-     * While the merge is still queued, the response includes the UUID, merge method, and expected head SHA of the request. Once the merge has completed, the response reports whether it was merged, including the merge commit OID on success or a message describing why it could not be merged on failure.
+     * While the request's status is `pending`, the response includes the UUID, merge method, merge action, and expected head SHA of the request. Once the asynchronous request completes, its status is one of:
+     *
+     * - `merged`: The pull request was merged into the base branch. The response includes the merge commit OID.
+     * - `enqueued`: The pull request was added to a merge queue.
+     * - `failed`: The request failed. The response includes a message describing the failure.
+     *
+     * An `enqueued` result is final for the merge queue requests and does not mean the pull request has merged. This result does not change when the merge queue later merges the pull request. To get the eventual merge status, [check if a pull request has been merged](https://docs.github.com/rest/pulls/pulls#check-if-a-pull-request-has-been-merged).
      *
      * The result of an asynchronous merge request is retained for 24 hours after its most recent update. After this window the request expires and this endpoint returns a `404` response for its UUID.
      */
@@ -12437,8 +12649,14 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
+     * > [!NOTE]
+     * > We recommend using the [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously) instead. This endpoint does not support stacked pull requests or merging with a merge queue.
+     *
      * Merges a pull request into the base branch.
-     * This endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     *
+     * This endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     * Creating content too quickly using this endpoint may result in secondary rate limiting.
+     * For more information, see "[Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     merge: {
       (
@@ -12448,15 +12666,15 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
-     * Merges a pull request into the base branch in the background. Merging in this way allows certain types of errors to be retried, and avoids the risk of timeouts for particularly complex merges.
+     * Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing allows certain types of errors to be retried and reduces the risk of timeouts for complex merges.
      *
-     * This is the required method for merging stacked PRs, but also supports unstacked PRs. When using this endpoint to merge a stacked pull request, all pull requests in the stack up to and including the requested PR will be merged into the base branch.
+     * This is the required API for merging stacked pull requests. For a stacked pull request, the operation includes all open downstack pull requests.
      *
-     * The response includes a UUID that can be used to fetch the result of the merge. If another asynchronous merge request has already been made for this pull request, the UUID of that request will be returned instead with a 409 response status to indicate that the merge options may be different from those that were requested. If there isn't an existing asynchronous merge request, a 202 response status is used.
+     * A new asynchronous merge request returns a `202` response with a UUID that can be used to [fetch the result of the merge](https://docs.github.com/rest/pulls/pulls#get-the-result-of-an-asynchronous-merge). If another asynchronous merge request is already pending for this pull request, a `409` response returns that request's UUID and merge options instead.
      *
-     * If the pull request is already merged, the merge commit OID will be returned immediately with a 200 status.
+     * If the pull request is already merged or already in a merge queue, a `200` response is returned immediately. A `merged` result includes the merge commit OID. An `enqueued` result means the pull request was added to the merge queue, not that it has merged.
      *
-     * If the pull request cannot be merged (e.g. because it is closed, or still a draft) this result will be returned immediately with a 400 response status. Branch protection rules and repository rules are not run at this stage, only basic pull request state checks are performed.
+     * If the pull request cannot be merged (e.g. because it is closed, or still a draft) this result will be returned immediately with a `400` response status. Branch protection rules and repository rules are not run at this stage, only basic pull request state checks are performed.
      */
     mergeAsync: {
       (
@@ -12485,6 +12703,19 @@ export type RestEndpointMethods = {
         params?: RestEndpointMethodTypes["pulls"]["requestReviewers"]["parameters"],
       ): Promise<
         RestEndpointMethodTypes["pulls"]["requestReviewers"]["response"]
+      >;
+      defaults: RequestInterface["defaults"];
+      endpoint: EndpointInterface<{ url: string }>;
+    };
+    /**
+     * Rerequests reviews for a pull request from a given set of users and/or teams.
+     * This endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     */
+    rerequestReviewers: {
+      (
+        params?: RestEndpointMethodTypes["pulls"]["rerequestReviewers"]["parameters"],
+      ): Promise<
+        RestEndpointMethodTypes["pulls"]["rerequestReviewers"]["response"]
       >;
       defaults: RequestInterface["defaults"];
       endpoint: EndpointInterface<{ url: string }>;
@@ -16074,7 +16305,9 @@ export type RestEndpointMethods = {
     /**
      * Bulk creates secret scanning custom patterns for a repository.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     *
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     bulkCreateRepoCustomPatterns: {
       (
@@ -16102,7 +16335,9 @@ export type RestEndpointMethods = {
     /**
      * Bulk deletes secret scanning custom patterns for a repository.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     *
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     bulkDeleteRepoCustomPatterns: {
       (
@@ -16241,7 +16476,9 @@ export type RestEndpointMethods = {
     /**
      * Lists secret scanning custom patterns for a repository.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     *
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     listRepoCustomPatterns: {
       (
@@ -16301,7 +16538,9 @@ export type RestEndpointMethods = {
     /**
      * Updates a secret scanning custom pattern for a repository.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     *
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     updateRepoCustomPattern: {
       (
@@ -16644,6 +16883,9 @@ export type RestEndpointMethods = {
      * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status without additional requests.
      *
      * To list members in a team, the team must be visible to the authenticated user.
+     *
+     * > [!NOTE]
+     * > You can also specify a team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/members`.
      */
     listMembersInOrg: {
       (
@@ -17047,7 +17289,9 @@ export type RestEndpointMethods = {
       endpoint: EndpointInterface<{ url: string }>;
     };
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope in order for the response to include private profile information.
+     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope, for this endpoint to return the private user response. The private user response includes additional fields such as `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and `two_factor_authentication`. Tokens without these scopes receive the public user response.
+     *
+     * The private and public user response types are unrelated to the [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles) setting. A token without scopes still authenticates as the token's owner, so values subject to private profile visibility, such as `followers` and `following`, may differ from an unauthenticated response.
      */
     getAuthenticated: {
       (
@@ -17076,6 +17320,10 @@ export type RestEndpointMethods = {
     };
     /**
      * Provides publicly available information about someone with a GitHub account.
+     *
+     * If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), the `followers` and `following` values are `0` unless the request is authenticated as that user. A request authenticated as the specified user returns the actual values even if the token has no OAuth scopes.
+     *
+     * The `events_url` value is a URI template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit it to retrieve public events and, when authenticated as the user, private events. For more information, see "[List events for the authenticated user](https://docs.github.com/rest/activity/events#list-events-for-the-authenticated-user)."
      *
      * If you are requesting information about an [Enterprise Managed User](https://docs.github.com/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-enterprise-managed-users), or a GitHub App bot that is installed in an organization that uses Enterprise Managed Users, your requests must be authenticated as a user or GitHub App that has access to the organization to view that account's information. If you are not authorized, the request will return a `404 Not Found` status.
      *
@@ -17317,6 +17565,8 @@ export type RestEndpointMethods = {
     };
     /**
      * Lists the people following the specified user.
+     *
+     * If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint returns an empty list unless the request is authenticated as that user. A request authenticated as the specified user returns the list even if the token has no OAuth scopes.
      */
     listFollowersForUser: {
       (
@@ -17329,6 +17579,8 @@ export type RestEndpointMethods = {
     };
     /**
      * Lists the people who the specified user follows.
+     *
+     * If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint returns an empty list unless the request is authenticated as that user. A request authenticated as the specified user returns the list even if the token has no OAuth scopes.
      */
     listFollowingForUser: {
       (

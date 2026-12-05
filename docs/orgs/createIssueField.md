@@ -1,5 +1,4 @@
 ---
-
 name: Create issue field for an organization
 example: octokit.rest.orgs.createIssueField({ org, name, data_type, options[].name, options[].color, options[].priority })
 route: POST /orgs/{org}/issue-fields

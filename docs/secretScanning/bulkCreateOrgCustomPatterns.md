@@ -1,5 +1,4 @@
 ---
-
 name: Bulk create organization custom patterns
 example: octokit.rest.secretScanning.bulkCreateOrgCustomPatterns({ org, patterns, patterns[].name, patterns[].pattern })
 route: POST /orgs/{org}/secret-scanning/custom-patterns
@@ -40,7 +39,7 @@ The organization name. The name is not case sensitive.
 </td></tr>
 <tr><td>patterns</td><td>yes</td><td>
 
-The list of custom patterns to create.
+The list of custom patterns to create (maximum 100).
 
 </td></tr>
 <tr><td>patterns[].name</td><td>yes</td><td>

@@ -1,5 +1,4 @@
 ---
-
 name: List organization secrets
 example: octokit.rest.agents.listOrgSecrets({ org })
 route: GET /orgs/{org}/agents/secrets

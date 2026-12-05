@@ -1,5 +1,4 @@
 ---
-
 name: Create artifact metadata storage record
 example: octokit.rest.orgs.createArtifactStorageRecord({ org, name, digest, registry_url })
 route: POST /orgs/{org}/artifacts/metadata/storage-record

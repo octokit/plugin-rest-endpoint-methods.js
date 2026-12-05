@@ -1,5 +1,4 @@
 ---
-
 name: Bulk delete organization custom patterns
 example: octokit.rest.secretScanning.bulkDeleteOrgCustomPatterns({ org, patterns, patterns[].pattern_id })
 route: DELETE /orgs/{org}/secret-scanning/custom-patterns

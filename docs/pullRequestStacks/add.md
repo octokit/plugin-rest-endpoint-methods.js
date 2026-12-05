@@ -1,5 +1,4 @@
 ---
-
 name: Add pull requests to a pull request stack
 example: octokit.rest.pullRequestStacks.add({ owner, repo, stack_number, pull_requests })
 route: POST /repos/{owner}/{repo}/stacks/{stack_number}/add

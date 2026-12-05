@@ -1,5 +1,4 @@
 ---
-
 name: Create a budget for an organization
 example: octokit.rest.billing.createOrganizationBudget({ org })
 route: POST /organizations/{org}/settings/billing/budgets
@@ -92,6 +91,14 @@ A single product or SKU that will be covered in the budget
 <tr><td>user</td><td>no</td><td>
 
 The username of the user for `user` scope budgets. This field is required when `budget_scope` is `user`.
+
+</td></tr>
+<tr><td>expires_at</td><td>no</td><td>
+
+The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
+If not provided, the budget will not expire.
+
+Only supported for budgets with `budget_scope` of `user`
 
 </td></tr>
   </tbody>

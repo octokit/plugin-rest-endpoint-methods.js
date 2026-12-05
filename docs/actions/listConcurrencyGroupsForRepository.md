@@ -1,5 +1,4 @@
 ---
-
 name: List concurrency groups for a repository
 example: octokit.rest.actions.listConcurrencyGroupsForRepository({ owner, repo })
 route: GET /repos/{owner}/{repo}/actions/concurrency_groups

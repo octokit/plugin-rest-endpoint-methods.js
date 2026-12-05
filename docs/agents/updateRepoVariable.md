@@ -1,5 +1,4 @@
 ---
-
 name: Update a repository variable
 example: octokit.rest.agents.updateRepoVariable({ owner, repo })
 route: PATCH /repos/{owner}/{repo}/agents/variables/{name}

@@ -1,5 +1,4 @@
 ---
-
 name: Update a release
 example: octokit.rest.repos.updateRelease({ owner, repo, release_id })
 route: PATCH /repos/{owner}/{repo}/releases/{release_id}

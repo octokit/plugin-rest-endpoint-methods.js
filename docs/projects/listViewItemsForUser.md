@@ -1,5 +1,4 @@
 ---
-
 name: List items for a user project view
 example: octokit.rest.projects.listViewItemsForUser({ project_number, username, view_number })
 route: GET /users/{username}/projectsV2/{project_number}/views/{view_number}/items

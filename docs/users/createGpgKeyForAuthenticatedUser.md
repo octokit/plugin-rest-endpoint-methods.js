@@ -1,5 +1,4 @@
 ---
-
 name: Create a GPG key for the authenticated user
 example: octokit.rest.users.createGpgKeyForAuthenticatedUser({ armored_public_key })
 route: POST /user/gpg_keys

@@ -1,5 +1,4 @@
 ---
-
 name: Delete an email address for the authenticated user
 example: octokit.rest.users.deleteEmailForAuthenticated({ emails })
 route: DELETE /user/emails

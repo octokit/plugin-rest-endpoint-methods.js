@@ -1,5 +1,4 @@
 ---
-
 name: Delete a budget for an organization
 example: octokit.rest.billing.deleteBudgetOrg({ org, budget_id })
 route: DELETE /organizations/{org}/settings/billing/budgets/{budget_id}

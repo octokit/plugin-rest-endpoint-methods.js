@@ -1,5 +1,4 @@
 ---
-
 name: List timeline events for an issue
 example: octokit.rest.issues.listEventsForTimeline({ owner, repo, issue_number })
 route: GET /repos/{owner}/{repo}/issues/{issue_number}/timeline

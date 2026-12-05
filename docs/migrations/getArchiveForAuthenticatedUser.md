@@ -1,5 +1,4 @@
 ---
-
 name: Download a user migration archive
 example: octokit.rest.migrations.getArchiveForAuthenticatedUser({ migration_id })
 route: GET /user/migrations/{migration_id}/archive
@@ -13,19 +12,19 @@ Fetches the URL to download the migration archive as a `tar.gz` file. Depending 
 
 - attachments
 - bases
-- commit\_comments
-- issue\_comments
-- issue\_events
+- commit_comments
+- issue_comments
+- issue_events
 - issues
 - milestones
 - organizations
 - projects
-- protected\_branches
-- pull\_request\_reviews
-- pull\_requests
+- protected_branches
+- pull_request_reviews
+- pull_requests
 - releases
 - repositories
-- review\_comments
+- review_comments
 - schema
 - users
 

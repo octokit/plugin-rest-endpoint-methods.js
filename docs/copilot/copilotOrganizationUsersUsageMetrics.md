@@ -1,5 +1,4 @@
 ---
-
 name: Get Copilot organization users usage metrics
 example: octokit.rest.copilot.copilotOrganizationUsersUsageMetrics({ org })
 route: GET /orgs/{org}/copilot/metrics/reports/users-28-day/latest

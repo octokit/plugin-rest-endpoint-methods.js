@@ -1,5 +1,4 @@
 ---
-
 name: Get GitHub Actions permissions for a repository
 example: octokit.rest.actions.getGithubActionsPermissionsRepository({ owner, repo })
 route: GET /repos/{owner}/{repo}/actions/permissions

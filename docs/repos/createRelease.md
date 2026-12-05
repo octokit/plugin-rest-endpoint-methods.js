@@ -1,5 +1,4 @@
 ---
-
 name: Create a release
 example: octokit.rest.repos.createRelease({ owner, repo, tag_name })
 route: POST /repos/{owner}/{repo}/releases

@@ -1,5 +1,4 @@
 ---
-
 name: Get a GPG key for the authenticated user
 example: octokit.rest.users.getGpgKeyForAuthenticatedUser({ gpg_key_id })
 route: GET /user/gpg_keys/{gpg_key_id}

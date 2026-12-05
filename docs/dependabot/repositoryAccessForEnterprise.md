@@ -1,5 +1,4 @@
 ---
-
 name: Lists the repositories Dependabot can access in an enterprise
 example: octokit.rest.dependabot.repositoryAccessForEnterprise({ enterprise })
 route: GET /enterprises/{enterprise}/dependabot/repository-access

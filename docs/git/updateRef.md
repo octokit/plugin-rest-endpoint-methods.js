@@ -1,5 +1,4 @@
 ---
-
 name: Update a reference
 example: octokit.rest.git.updateRef({ owner, repo, ref, sha })
 route: PATCH /repos/{owner}/{repo}/git/refs/{ref}

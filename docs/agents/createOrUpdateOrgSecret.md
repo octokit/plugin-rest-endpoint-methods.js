@@ -1,5 +1,4 @@
 ---
-
 name: Create or update an organization secret
 example: octokit.rest.agents.createOrUpdateOrgSecret({ org, secret_name, encrypted_value, key_id, visibility })
 route: PUT /orgs/{org}/agents/secrets/{secret_name}

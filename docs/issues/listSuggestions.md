@@ -1,5 +1,4 @@
 ---
-
 name: List issue suggestions
 example: octokit.rest.issues.listSuggestions({ owner, repo, issue_number })
 route: GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions

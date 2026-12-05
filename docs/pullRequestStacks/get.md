@@ -1,5 +1,4 @@
 ---
-
 name: Get a pull request stack
 example: octokit.rest.pullRequestStacks.get({ owner, repo, stack_number })
 route: GET /repos/{owner}/{repo}/stacks/{stack_number}

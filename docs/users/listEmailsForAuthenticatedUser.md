@@ -1,5 +1,4 @@
 ---
-
 name: List email addresses for the authenticated user
 example: octokit.rest.users.listEmailsForAuthenticatedUser()
 route: GET /user/emails

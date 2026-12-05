@@ -1,5 +1,4 @@
 ---
-
 name: Approve an issue suggestion
 example: octokit.rest.issues.approveSuggestion({ owner, repo, issue_number, suggestion_id })
 route: POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve

@@ -33,6 +33,7 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     createOrUpdateRepoSecret: [
       "PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}",
     ],
+    createOrgActionsPolicy: ["POST /orgs/{org}/actions/policies"],
     createOrgVariable: ["POST /orgs/{org}/actions/variables"],
     createRegistrationTokenForOrg: [
       "POST /orgs/{org}/actions/runners/registration-token",
@@ -44,6 +45,7 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     createRemoveTokenForRepo: [
       "POST /repos/{owner}/{repo}/actions/runners/remove-token",
     ],
+    createRepoActionsPolicy: ["POST /repos/{owner}/{repo}/actions/policies"],
     createRepoVariable: ["POST /repos/{owner}/{repo}/actions/variables"],
     createWorkflowDispatch: [
       "POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
@@ -72,8 +74,12 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     deleteHostedRunnerForOrg: [
       "DELETE /orgs/{org}/actions/hosted-runners/{hosted_runner_id}",
     ],
+    deleteOrgActionsPolicy: ["DELETE /orgs/{org}/actions/policies/{policy_id}"],
     deleteOrgSecret: ["DELETE /orgs/{org}/actions/secrets/{secret_name}"],
     deleteOrgVariable: ["DELETE /orgs/{org}/actions/variables/{name}"],
+    deleteRepoActionsPolicy: [
+      "DELETE /repos/{owner}/{repo}/actions/policies/{policy_id}",
+    ],
     deleteRepoSecret: [
       "DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}",
     ],
@@ -101,6 +107,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     ],
     downloadJobLogsForWorkflowRun: [
       "GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs",
+    ],
+    downloadStepLogsForWorkflowRunJob: [
+      "GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs",
     ],
     downloadWorkflowRunAttemptLogs: [
       "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs",
@@ -206,11 +215,17 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
       "GET /orgs/{org}/actions/hosted-runners/platforms",
     ],
     getJobForWorkflowRun: ["GET /repos/{owner}/{repo}/actions/jobs/{job_id}"],
+    getOrgActionsPolicies: ["GET /orgs/{org}/actions/policies"],
+    getOrgActionsPolicy: ["GET /orgs/{org}/actions/policies/{policy_id}"],
     getOrgPublicKey: ["GET /orgs/{org}/actions/secrets/public-key"],
     getOrgSecret: ["GET /orgs/{org}/actions/secrets/{secret_name}"],
     getOrgVariable: ["GET /orgs/{org}/actions/variables/{name}"],
     getPendingDeploymentsForRun: [
       "GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments",
+    ],
+    getRepoActionsPolicies: ["GET /repos/{owner}/{repo}/actions/policies"],
+    getRepoActionsPolicy: [
+      "GET /repos/{owner}/{repo}/actions/policies/{policy_id}",
     ],
     getRepoPermissions: [
       "GET /repos/{owner}/{repo}/actions/permissions",
@@ -222,6 +237,12 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     getRepoVariable: ["GET /repos/{owner}/{repo}/actions/variables/{name}"],
     getReviewsForRun: [
       "GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals",
+    ],
+    getRunnerVersionDeprecationForOrg: [
+      "GET /orgs/{org}/actions/runners/deprecations/{version}",
+    ],
+    getRunnerVersionDeprecationForRepo: [
+      "GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}",
     ],
     getSelfHostedRunnerForOrg: ["GET /orgs/{org}/actions/runners/{runner_id}"],
     getSelfHostedRunnerForRepo: [
@@ -403,7 +424,11 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     updateHostedRunnerForOrg: [
       "PATCH /orgs/{org}/actions/hosted-runners/{hosted_runner_id}",
     ],
+    updateOrgActionsPolicy: ["PUT /orgs/{org}/actions/policies/{policy_id}"],
     updateOrgVariable: ["PATCH /orgs/{org}/actions/variables/{name}"],
+    updateRepoActionsPolicy: [
+      "PUT /repos/{owner}/{repo}/actions/policies/{policy_id}",
+    ],
     updateRepoVariable: [
       "PATCH /repos/{owner}/{repo}/actions/variables/{name}",
     ],
@@ -417,6 +442,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     getFeeds: ["GET /feeds"],
     getRepoSubscription: ["GET /repos/{owner}/{repo}/subscription"],
     getStargazerCountForRepo: ["GET /repos/{owner}/{repo}/stargazers/count"],
+    getStargazerHistoryForRepo: [
+      "GET /repos/{owner}/{repo}/stargazers/history",
+    ],
     getThread: ["GET /notifications/threads/{thread_id}"],
     getThreadSubscriptionForAuthenticatedUser: [
       "GET /notifications/threads/{thread_id}/subscription",
@@ -685,6 +713,8 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     deleteCodeqlDatabase: [
       "DELETE /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}",
     ],
+    getAiScanEnablement: ["GET /repos/{owner}/{repo}/code-scanning/ai-scan"],
+    getAiScanEnablementForOrg: ["GET /orgs/{org}/code-scanning/ai-scan"],
     getAlert: [
       "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
       {},
@@ -721,6 +751,10 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
       "GET /repos/{owner}/{repo}/code-scanning/codeql/databases",
     ],
     listRecentAnalyses: ["GET /repos/{owner}/{repo}/code-scanning/analyses"],
+    updateAiScanEnablement: [
+      "PATCH /repos/{owner}/{repo}/code-scanning/ai-scan",
+    ],
+    updateAiScanEnablementForOrg: ["PATCH /orgs/{org}/code-scanning/ai-scan"],
     updateAlert: [
       "PATCH /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
     ],
@@ -1050,7 +1084,6 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     diffRange: [
       "GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}",
     ],
-    exportSbom: ["GET /repos/{owner}/{repo}/dependency-graph/sbom"],
     fetchSbomReport: [
       "GET /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}",
     ],
@@ -1059,51 +1092,6 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     ],
   },
   emojis: { get: ["GET /emojis"] },
-  enterpriseTeamMemberships: {
-    add: [
-      "PUT /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    ],
-    bulkAdd: [
-      "POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/add",
-    ],
-    bulkRemove: [
-      "POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove",
-    ],
-    get: [
-      "GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    ],
-    list: ["GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships"],
-    remove: [
-      "DELETE /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    ],
-  },
-  enterpriseTeamOrganizations: {
-    add: [
-      "PUT /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    ],
-    bulkAdd: [
-      "POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/add",
-    ],
-    bulkRemove: [
-      "POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove",
-    ],
-    delete: [
-      "DELETE /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    ],
-    getAssignment: [
-      "GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    ],
-    getAssignments: [
-      "GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations",
-    ],
-  },
-  enterpriseTeams: {
-    create: ["POST /enterprises/{enterprise}/teams"],
-    delete: ["DELETE /enterprises/{enterprise}/teams/{team_slug}"],
-    get: ["GET /enterprises/{enterprise}/teams/{team_slug}"],
-    list: ["GET /enterprises/{enterprise}/teams"],
-    update: ["PATCH /enterprises/{enterprise}/teams/{team_slug}"],
-  },
   gists: {
     checkIsStarred: ["GET /gists/{gist_id}/star"],
     create: ["POST /gists"],
@@ -1225,6 +1213,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
       "POST /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values",
     ],
     addLabels: ["POST /repos/{owner}/{repo}/issues/{issue_number}/labels"],
+    addRelatesTo: [
+      "POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+    ],
     addSubIssue: [
       "POST /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
     ],
@@ -1289,6 +1280,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
       "GET /repos/{owner}/{repo}/issues/{issue_number}/labels",
     ],
     listMilestones: ["GET /repos/{owner}/{repo}/milestones"],
+    listRelatesTo: [
+      "GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+    ],
     listSubIssues: [
       "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
     ],
@@ -1308,6 +1302,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     ],
     removeLabel: [
       "DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}",
+    ],
+    removeRelatesTo: [
+      "DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}",
     ],
     removeSubIssue: [
       "DELETE /repos/{owner}/{repo}/issues/{issue_number}/sub_issue",
@@ -1466,6 +1463,24 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     ],
     enableSelectedRepositoryImmutableReleasesOrganization: [
       "PUT /orgs/{org}/settings/immutable-releases/repositories/{repository_id}",
+    ],
+    externalPropertiesForReposCreateOrUpdateOrganizationValues: [
+      "PATCH /orgs/{org}/properties/installations/values",
+    ],
+    externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty: [
+      "PATCH /orgs/{org}/properties/installations/values/{property_name}",
+    ],
+    externalPropertiesForReposDeleteOrganizationValues: [
+      "DELETE /orgs/{org}/properties/installations/values/{property_name}",
+    ],
+    externalPropertiesForReposGetOrganizationAppInstallations: [
+      "GET /orgs/{org}/properties/installations",
+    ],
+    externalPropertiesForReposGetOrganizationDefinitions: [
+      "GET /orgs/{org}/properties/installations/schema",
+    ],
+    externalPropertiesForReposRegisterOrganizationAppInstallation: [
+      "POST /orgs/{org}/properties/installations",
     ],
     get: ["GET /orgs/{org}"],
     getClusterDeploymentRecordsJob: [
@@ -1804,6 +1819,9 @@ const Endpoints: EndpointsDefaultsAndDecorations = {
     ],
     requestReviewers: [
       "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers",
+    ],
+    rerequestReviewers: [
+      "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest",
     ],
     submitReview: [
       "POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events",

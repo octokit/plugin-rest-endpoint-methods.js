@@ -1,5 +1,4 @@
 ---
-
 name: Re-run a job from a workflow run
 example: octokit.rest.actions.reRunJobForWorkflowRun({ owner, repo, job_id })
 route: POST /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun

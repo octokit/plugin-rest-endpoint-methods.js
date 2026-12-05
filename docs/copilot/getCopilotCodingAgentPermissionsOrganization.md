@@ -1,5 +1,4 @@
 ---
-
 name: Get Copilot cloud agent permissions for an organization
 example: octokit.rest.copilot.getCopilotCodingAgentPermissionsOrganization({ org })
 route: GET /orgs/{org}/copilot/coding-agent/permissions

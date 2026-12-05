@@ -1,5 +1,4 @@
 ---
-
 name: Search issues and pull requests
 example: octokit.rest.search.issuesAndPullRequests({ q })
 route: GET /search/issues

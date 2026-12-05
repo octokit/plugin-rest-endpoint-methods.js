@@ -1,5 +1,4 @@
 ---
-
 name: Create an issue
 example: octokit.rest.issues.create({ owner, repo, title, issue_field_values[].field_id, issue_field_values[].value })
 route: POST /repos/{owner}/{repo}/issues
@@ -98,6 +97,11 @@ The value to set for the field. For multi-select fields, provide an array of opt
 <tr><td>type</td><td>no</td><td>
 
 The name of the issue type to associate with this issue. _NOTE: Only users with push access can set the type for new issues. The type is silently dropped otherwise._
+
+</td></tr>
+<tr><td>parent_issue_id</td><td>no</td><td>
+
+The id of the parent issue to add this issue to as a sub-issue. _NOTE: Only users with triage access to both the parent issue's repository and this repository can set the parent issue._
 
 </td></tr>
   </tbody>

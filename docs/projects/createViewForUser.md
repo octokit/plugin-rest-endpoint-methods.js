@@ -1,5 +1,4 @@
 ---
-
 name: Create a view for a user-owned project
 example: octokit.rest.projects.createViewForUser({ user_id, project_number, name, layout })
 route: POST /users/{user_id}/projectsV2/{project_number}/views

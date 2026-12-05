@@ -1,5 +1,4 @@
 ---
-
 name: List workflow run artifacts
 example: octokit.rest.actions.listWorkflowRunArtifacts({ owner, repo, run_id })
 route: GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts

@@ -1,5 +1,4 @@
 ---
-
 name: Set the customization template for an OIDC subject claim for an organization
 example: octokit.rest.oidc.updateOidcCustomSubTemplateForOrg({ org })
 route: PUT /orgs/{org}/actions/oidc/customization/sub

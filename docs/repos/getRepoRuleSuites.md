@@ -1,5 +1,4 @@
 ---
-
 name: List repository rule suites
 example: octokit.rest.repos.getRepoRuleSuites({ owner, repo })
 route: GET /repos/{owner}/{repo}/rulesets/rule-suites

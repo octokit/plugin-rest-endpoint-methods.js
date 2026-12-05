@@ -1,5 +1,4 @@
 ---
-
 name: Delete an issue field value from an issue
 example: octokit.rest.issues.deleteIssueFieldValue({ owner, repo, issue_number, issue_field_id })
 route: DELETE /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}

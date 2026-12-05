@@ -62,6 +62,11 @@ export type RestEndpointMethodTypes = {
         Endpoints["PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}"]["parameters"];
       response: Endpoints["PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}"]["response"];
     };
+    createOrgActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["POST /orgs/{org}/actions/policies"]["parameters"];
+      response: Endpoints["POST /orgs/{org}/actions/policies"]["response"];
+    };
     createOrgVariable: {
       parameters: RequestParameters &
         Endpoints["POST /orgs/{org}/actions/variables"]["parameters"];
@@ -86,6 +91,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["POST /repos/{owner}/{repo}/actions/runners/remove-token"]["parameters"];
       response: Endpoints["POST /repos/{owner}/{repo}/actions/runners/remove-token"]["response"];
+    };
+    createRepoActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["POST /repos/{owner}/{repo}/actions/policies"]["parameters"];
+      response: Endpoints["POST /repos/{owner}/{repo}/actions/policies"]["response"];
     };
     createRepoVariable: {
       parameters: RequestParameters &
@@ -137,6 +147,11 @@ export type RestEndpointMethodTypes = {
         Endpoints["DELETE /orgs/{org}/actions/hosted-runners/{hosted_runner_id}"]["parameters"];
       response: Endpoints["DELETE /orgs/{org}/actions/hosted-runners/{hosted_runner_id}"]["response"];
     };
+    deleteOrgActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["DELETE /orgs/{org}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["DELETE /orgs/{org}/actions/policies/{policy_id}"]["response"];
+    };
     deleteOrgSecret: {
       parameters: RequestParameters &
         Endpoints["DELETE /orgs/{org}/actions/secrets/{secret_name}"]["parameters"];
@@ -146,6 +161,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["DELETE /orgs/{org}/actions/variables/{name}"]["parameters"];
       response: Endpoints["DELETE /orgs/{org}/actions/variables/{name}"]["response"];
+    };
+    deleteRepoActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["DELETE /repos/{owner}/{repo}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["DELETE /repos/{owner}/{repo}/actions/policies/{policy_id}"]["response"];
     };
     deleteRepoSecret: {
       parameters: RequestParameters &
@@ -196,6 +216,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs"]["response"];
+    };
+    downloadStepLogsForWorkflowRunJob: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs"]["response"];
     };
     downloadWorkflowRunAttemptLogs: {
       parameters: RequestParameters &
@@ -387,6 +412,16 @@ export type RestEndpointMethodTypes = {
         Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/actions/jobs/{job_id}"]["response"];
     };
+    getOrgActionsPolicies: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/actions/policies"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/actions/policies"]["response"];
+    };
+    getOrgActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/actions/policies/{policy_id}"]["response"];
+    };
     getOrgPublicKey: {
       parameters: RequestParameters &
         Endpoints["GET /orgs/{org}/actions/secrets/public-key"]["parameters"];
@@ -406,6 +441,16 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"]["response"];
+    };
+    getRepoActionsPolicies: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/actions/policies"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/actions/policies"]["response"];
+    };
+    getRepoActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/actions/policies/{policy_id}"]["response"];
     };
     getRepoPermissions: {
       parameters: RequestParameters &
@@ -431,6 +476,16 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals"]["response"];
+    };
+    getRunnerVersionDeprecationForOrg: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/actions/runners/deprecations/{version}"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/actions/runners/deprecations/{version}"]["response"];
+    };
+    getRunnerVersionDeprecationForRepo: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}"]["response"];
     };
     getSelfHostedRunnerForOrg: {
       parameters: RequestParameters &
@@ -782,10 +837,20 @@ export type RestEndpointMethodTypes = {
         Endpoints["PATCH /orgs/{org}/actions/hosted-runners/{hosted_runner_id}"]["parameters"];
       response: Endpoints["PATCH /orgs/{org}/actions/hosted-runners/{hosted_runner_id}"]["response"];
     };
+    updateOrgActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["PUT /orgs/{org}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["PUT /orgs/{org}/actions/policies/{policy_id}"]["response"];
+    };
     updateOrgVariable: {
       parameters: RequestParameters &
         Endpoints["PATCH /orgs/{org}/actions/variables/{name}"]["parameters"];
       response: Endpoints["PATCH /orgs/{org}/actions/variables/{name}"]["response"];
+    };
+    updateRepoActionsPolicy: {
+      parameters: RequestParameters &
+        Endpoints["PUT /repos/{owner}/{repo}/actions/policies/{policy_id}"]["parameters"];
+      response: Endpoints["PUT /repos/{owner}/{repo}/actions/policies/{policy_id}"]["response"];
     };
     updateRepoVariable: {
       parameters: RequestParameters &
@@ -822,6 +887,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/stargazers/count"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/stargazers/count"]["response"];
+    };
+    getStargazerHistoryForRepo: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/stargazers/history"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/stargazers/history"]["response"];
     };
     getThread: {
       parameters: RequestParameters &
@@ -1537,6 +1607,16 @@ export type RestEndpointMethodTypes = {
         Endpoints["DELETE /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"]["parameters"];
       response: Endpoints["DELETE /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"]["response"];
     };
+    getAiScanEnablement: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/code-scanning/ai-scan"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/code-scanning/ai-scan"]["response"];
+    };
+    getAiScanEnablementForOrg: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/code-scanning/ai-scan"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/code-scanning/ai-scan"]["response"];
+    };
     getAlert: {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"]["parameters"];
@@ -1606,6 +1686,16 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/code-scanning/analyses"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/code-scanning/analyses"]["response"];
+    };
+    updateAiScanEnablement: {
+      parameters: RequestParameters &
+        Endpoints["PATCH /repos/{owner}/{repo}/code-scanning/ai-scan"]["parameters"];
+      response: Endpoints["PATCH /repos/{owner}/{repo}/code-scanning/ai-scan"]["response"];
+    };
+    updateAiScanEnablementForOrg: {
+      parameters: RequestParameters &
+        Endpoints["PATCH /orgs/{org}/code-scanning/ai-scan"]["parameters"];
+      response: Endpoints["PATCH /orgs/{org}/code-scanning/ai-scan"]["response"];
     };
     updateAlert: {
       parameters: RequestParameters &
@@ -2246,11 +2336,6 @@ export type RestEndpointMethodTypes = {
         Endpoints["GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}"]["response"];
     };
-    exportSbom: {
-      parameters: RequestParameters &
-        Endpoints["GET /repos/{owner}/{repo}/dependency-graph/sbom"]["parameters"];
-      response: Endpoints["GET /repos/{owner}/{repo}/dependency-graph/sbom"]["response"];
-    };
     fetchSbomReport: {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}"]["parameters"];
@@ -2266,97 +2351,6 @@ export type RestEndpointMethodTypes = {
     get: {
       parameters: RequestParameters & Endpoints["GET /emojis"]["parameters"];
       response: Endpoints["GET /emojis"]["response"];
-    };
-  };
-  enterpriseTeamMemberships: {
-    add: {
-      parameters: RequestParameters &
-        Endpoints["PUT /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["parameters"];
-      response: Endpoints["PUT /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["response"];
-    };
-    bulkAdd: {
-      parameters: RequestParameters &
-        Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/add"]["parameters"];
-      response: Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/add"]["response"];
-    };
-    bulkRemove: {
-      parameters: RequestParameters &
-        Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove"]["parameters"];
-      response: Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove"]["response"];
-    };
-    get: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["response"];
-    };
-    list: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships"]["response"];
-    };
-    remove: {
-      parameters: RequestParameters &
-        Endpoints["DELETE /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["parameters"];
-      response: Endpoints["DELETE /enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"]["response"];
-    };
-  };
-  enterpriseTeamOrganizations: {
-    add: {
-      parameters: RequestParameters &
-        Endpoints["PUT /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["parameters"];
-      response: Endpoints["PUT /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["response"];
-    };
-    bulkAdd: {
-      parameters: RequestParameters &
-        Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/add"]["parameters"];
-      response: Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/add"]["response"];
-    };
-    bulkRemove: {
-      parameters: RequestParameters &
-        Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove"]["parameters"];
-      response: Endpoints["POST /enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove"]["response"];
-    };
-    delete: {
-      parameters: RequestParameters &
-        Endpoints["DELETE /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["parameters"];
-      response: Endpoints["DELETE /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["response"];
-    };
-    getAssignment: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"]["response"];
-    };
-    getAssignments: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations"]["response"];
-    };
-  };
-  enterpriseTeams: {
-    create: {
-      parameters: RequestParameters &
-        Endpoints["POST /enterprises/{enterprise}/teams"]["parameters"];
-      response: Endpoints["POST /enterprises/{enterprise}/teams"]["response"];
-    };
-    delete: {
-      parameters: RequestParameters &
-        Endpoints["DELETE /enterprises/{enterprise}/teams/{team_slug}"]["parameters"];
-      response: Endpoints["DELETE /enterprises/{enterprise}/teams/{team_slug}"]["response"];
-    };
-    get: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams/{team_slug}"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams/{team_slug}"]["response"];
-    };
-    list: {
-      parameters: RequestParameters &
-        Endpoints["GET /enterprises/{enterprise}/teams"]["parameters"];
-      response: Endpoints["GET /enterprises/{enterprise}/teams"]["response"];
-    };
-    update: {
-      parameters: RequestParameters &
-        Endpoints["PATCH /enterprises/{enterprise}/teams/{team_slug}"]["parameters"];
-      response: Endpoints["PATCH /enterprises/{enterprise}/teams/{team_slug}"]["response"];
     };
   };
   gists: {
@@ -2688,6 +2682,11 @@ export type RestEndpointMethodTypes = {
         Endpoints["POST /repos/{owner}/{repo}/issues/{issue_number}/labels"]["parameters"];
       response: Endpoints["POST /repos/{owner}/{repo}/issues/{issue_number}/labels"]["response"];
     };
+    addRelatesTo: {
+      parameters: RequestParameters &
+        Endpoints["POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to"]["parameters"];
+      response: Endpoints["POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to"]["response"];
+    };
     addSubIssue: {
       parameters: RequestParameters &
         Endpoints["POST /repos/{owner}/{repo}/issues/{issue_number}/sub_issues"]["parameters"];
@@ -2867,6 +2866,11 @@ export type RestEndpointMethodTypes = {
         Endpoints["GET /repos/{owner}/{repo}/milestones"]["parameters"];
       response: Endpoints["GET /repos/{owner}/{repo}/milestones"]["response"];
     };
+    listRelatesTo: {
+      parameters: RequestParameters &
+        Endpoints["GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to"]["parameters"];
+      response: Endpoints["GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to"]["response"];
+    };
     listSubIssues: {
       parameters: RequestParameters &
         Endpoints["GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues"]["parameters"];
@@ -2906,6 +2910,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}"]["parameters"];
       response: Endpoints["DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}"]["response"];
+    };
+    removeRelatesTo: {
+      parameters: RequestParameters &
+        Endpoints["DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}"]["parameters"];
+      response: Endpoints["DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}"]["response"];
     };
     removeSubIssue: {
       parameters: RequestParameters &
@@ -3266,6 +3275,36 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["PUT /orgs/{org}/settings/immutable-releases/repositories/{repository_id}"]["parameters"];
       response: Endpoints["PUT /orgs/{org}/settings/immutable-releases/repositories/{repository_id}"]["response"];
+    };
+    externalPropertiesForReposCreateOrUpdateOrganizationValues: {
+      parameters: RequestParameters &
+        Endpoints["PATCH /orgs/{org}/properties/installations/values"]["parameters"];
+      response: Endpoints["PATCH /orgs/{org}/properties/installations/values"]["response"];
+    };
+    externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty: {
+      parameters: RequestParameters &
+        Endpoints["PATCH /orgs/{org}/properties/installations/values/{property_name}"]["parameters"];
+      response: Endpoints["PATCH /orgs/{org}/properties/installations/values/{property_name}"]["response"];
+    };
+    externalPropertiesForReposDeleteOrganizationValues: {
+      parameters: RequestParameters &
+        Endpoints["DELETE /orgs/{org}/properties/installations/values/{property_name}"]["parameters"];
+      response: Endpoints["DELETE /orgs/{org}/properties/installations/values/{property_name}"]["response"];
+    };
+    externalPropertiesForReposGetOrganizationAppInstallations: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/properties/installations"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/properties/installations"]["response"];
+    };
+    externalPropertiesForReposGetOrganizationDefinitions: {
+      parameters: RequestParameters &
+        Endpoints["GET /orgs/{org}/properties/installations/schema"]["parameters"];
+      response: Endpoints["GET /orgs/{org}/properties/installations/schema"]["response"];
+    };
+    externalPropertiesForReposRegisterOrganizationAppInstallation: {
+      parameters: RequestParameters &
+        Endpoints["POST /orgs/{org}/properties/installations"]["parameters"];
+      response: Endpoints["POST /orgs/{org}/properties/installations"]["response"];
     };
     get: {
       parameters: RequestParameters &
@@ -4060,6 +4099,11 @@ export type RestEndpointMethodTypes = {
       parameters: RequestParameters &
         Endpoints["POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"]["parameters"];
       response: Endpoints["POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"]["response"];
+    };
+    rerequestReviewers: {
+      parameters: RequestParameters &
+        Endpoints["POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest"]["parameters"];
+      response: Endpoints["POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest"]["response"];
     };
     submitReview: {
       parameters: RequestParameters &

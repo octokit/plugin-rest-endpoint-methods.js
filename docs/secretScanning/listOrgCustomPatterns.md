@@ -1,5 +1,4 @@
 ---
-
 name: List organization custom patterns
 example: octokit.rest.secretScanning.listOrgCustomPatterns({ org })
 route: GET /orgs/{org}/secret-scanning/custom-patterns
@@ -53,16 +52,6 @@ The property to sort the results by.
 <tr><td>direction</td><td>no</td><td>
 
 The direction to sort the results by.
-
-</td></tr>
-<tr><td>page</td><td>no</td><td>
-
-The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-
-</td></tr>
-<tr><td>per_page</td><td>no</td><td>
-
-The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 
 </td></tr>
 <tr><td>before</td><td>no</td><td>

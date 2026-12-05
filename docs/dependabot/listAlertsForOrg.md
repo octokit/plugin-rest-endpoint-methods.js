@@ -1,5 +1,4 @@
 ---
-
 name: List Dependabot alerts for an organization
 example: octokit.rest.dependabot.listAlertsForOrg({ org })
 route: GET /orgs/{org}/dependabot/alerts

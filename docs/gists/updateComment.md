@@ -1,5 +1,4 @@
 ---
-
 name: Update a gist comment
 example: octokit.rest.gists.updateComment({ gist_id, comment_id, body })
 route: PATCH /gists/{gist_id}/comments/{comment_id}

@@ -1,5 +1,4 @@
 ---
-
 name: Bulk create repository custom patterns
 example: octokit.rest.secretScanning.bulkCreateRepoCustomPatterns({ owner, repo, patterns, patterns[].name, patterns[].pattern })
 route: POST /repos/{owner}/{repo}/secret-scanning/custom-patterns
@@ -11,7 +10,9 @@ type: API method
 
 Bulk creates secret scanning custom patterns for a repository.
 
-OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+Fine-grained access tokens require the `administration:write` repository permission.
 
 ```js
 octokit.rest.secretScanning.bulkCreateRepoCustomPatterns({
@@ -46,7 +47,7 @@ The name of the repository without the `.git` extension. The name is not case se
 </td></tr>
 <tr><td>patterns</td><td>yes</td><td>
 
-The list of custom patterns to create.
+The list of custom patterns to create (maximum 100).
 
 </td></tr>
 <tr><td>patterns[].name</td><td>yes</td><td>

@@ -1,5 +1,4 @@
 ---
-
 name: List artifact storage records
 example: octokit.rest.orgs.listArtifactStorageRecords({ org, subject_digest })
 route: GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records

@@ -1,5 +1,4 @@
 ---
-
 name: Set cluster deployment records
 example: octokit.rest.orgs.setClusterDeploymentRecords({ org, cluster, logical_environment, deployments, deployments[].name, deployments[].digest, deployments[].deployment_name })
 route: POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}

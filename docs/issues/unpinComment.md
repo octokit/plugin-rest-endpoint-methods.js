@@ -1,5 +1,4 @@
 ---
-
 name: Unpin an issue comment
 example: octokit.rest.issues.unpinComment({ owner, repo, comment_id })
 route: DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}/pin

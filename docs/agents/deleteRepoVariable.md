@@ -1,5 +1,4 @@
 ---
-
 name: Delete a repository variable
 example: octokit.rest.agents.deleteRepoVariable({ owner, repo, name })
 route: DELETE /repos/{owner}/{repo}/agents/variables/{name}

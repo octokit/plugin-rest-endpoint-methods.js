@@ -1,5 +1,4 @@
 ---
-
 name: List repository custom patterns
 example: octokit.rest.secretScanning.listRepoCustomPatterns({ owner, repo })
 route: GET /repos/{owner}/{repo}/secret-scanning/custom-patterns
@@ -11,7 +10,9 @@ type: API method
 
 Lists secret scanning custom patterns for a repository.
 
-OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+Fine-grained access tokens require the `administration:write` repository permission.
 
 ```js
 octokit.rest.secretScanning.listRepoCustomPatterns({
@@ -59,16 +60,6 @@ The property to sort the results by.
 <tr><td>direction</td><td>no</td><td>
 
 The direction to sort the results by.
-
-</td></tr>
-<tr><td>page</td><td>no</td><td>
-
-The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-
-</td></tr>
-<tr><td>per_page</td><td>no</td><td>
-
-The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 
 </td></tr>
 <tr><td>before</td><td>no</td><td>

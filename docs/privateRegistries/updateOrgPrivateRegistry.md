@@ -1,5 +1,4 @@
 ---
-
 name: Update a private registry for an organization
 example: octokit.rest.privateRegistries.updateOrgPrivateRegistry({ org, secret_name })
 route: PATCH /orgs/{org}/private-registries/{secret_name}

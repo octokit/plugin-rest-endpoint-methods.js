@@ -1,5 +1,4 @@
 ---
-
 name: Add a repository to an app installation
 example: octokit.rest.apps.addRepoToInstallation({ installation_id, repository_id })
 route: PUT /user/installations/{installation_id}/repositories/{repository_id}
@@ -12,8 +11,6 @@ type: API method
 **Deprecated:** This method has been renamed to apps.addRepoToInstallationForAuthenticatedUser
 
 Add a single repository to an installation. The authenticated user must have admin access to the repository.
-
-This endpoint only works for PATs (classic) with the `repo` scope.
 
 ```js
 octokit.rest.apps.addRepoToInstallation({

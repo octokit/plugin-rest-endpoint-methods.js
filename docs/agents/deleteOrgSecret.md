@@ -1,5 +1,4 @@
 ---
-
 name: Delete an organization secret
 example: octokit.rest.agents.deleteOrgSecret({ org, secret_name })
 route: DELETE /orgs/{org}/agents/secrets/{secret_name}

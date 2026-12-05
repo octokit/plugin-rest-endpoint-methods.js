@@ -1,5 +1,4 @@
 ---
-
 name: Get an organization public key
 example: octokit.rest.agents.getOrgPublicKey({ org })
 route: GET /orgs/{org}/agents/secrets/public-key

@@ -1,5 +1,4 @@
 ---
-
 name: Create a scoped access token
 example: octokit.rest.apps.scopeToken({ client_id, access_token })
 route: POST /applications/{client_id}/token/scoped
@@ -246,6 +245,11 @@ The level of permission to grant the access token for managing access to GitHub 
 <tr><td>permissions.organization_copilot_agent_settings</td><td>no</td><td>
 
 The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization.
+
+</td></tr>
+<tr><td>permissions.organization_external_properties_for_repos</td><td>no</td><td>
+
+The level of permission to grant the access token for managing external custom properties for repositories in an organization.
 
 </td></tr>
 <tr><td>permissions.organization_announcement_banners</td><td>no</td><td>

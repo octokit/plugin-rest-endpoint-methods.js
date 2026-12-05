@@ -1,5 +1,4 @@
 ---
-
 name: List package versions for a package owned by an organization
 example: octokit.rest.packages.getAllPackageVersionsForAPackageOwnedByAnOrg({ package_type, package_name, org })
 route: GET /orgs/{org}/packages/{package_type}/{package_name}/versions

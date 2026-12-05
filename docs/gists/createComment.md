@@ -1,5 +1,4 @@
 ---
-
 name: Create a gist comment
 example: octokit.rest.gists.createComment({ gist_id, body })
 route: POST /gists/{gist_id}/comments

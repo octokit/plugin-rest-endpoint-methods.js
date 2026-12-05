@@ -1,5 +1,4 @@
 ---
-
 name: Get a public SSH key for the authenticated user
 example: octokit.rest.users.getPublicSshKeyForAuthenticatedUser({ key_id })
 route: GET /user/keys/{key_id}

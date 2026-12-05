@@ -1,5 +1,4 @@
 ---
-
 name: Create a snapshot of dependencies for a repository
 example: octokit.rest.dependencyGraph.createRepositorySnapshot({ owner, repo, version, job, job.id, job.correlator, sha, ref, detector, detector.name, detector.version, detector.url, manifests.*.name, scanned })
 route: POST /repos/{owner}/{repo}/dependency-graph/snapshots

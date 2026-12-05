@@ -1,5 +1,4 @@
 ---
-
 name: List reactions for an issue
 example: octokit.rest.reactions.listForIssue({ owner, repo, issue_number })
 route: GET /repos/{owner}/{repo}/issues/{issue_number}/reactions

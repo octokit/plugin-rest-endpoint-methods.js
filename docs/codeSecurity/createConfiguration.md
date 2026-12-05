@@ -1,5 +1,4 @@
 ---
-
 name: Create a code security configuration
 example: octokit.rest.codeSecurity.createConfiguration({ org, name, secret_scanning_delegated_bypass_options.reviewers[].reviewer_id, secret_scanning_delegated_bypass_options.reviewers[].reviewer_type })
 route: POST /orgs/{org}/code-security/configurations

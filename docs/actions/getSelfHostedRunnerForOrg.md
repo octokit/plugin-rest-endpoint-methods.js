@@ -1,5 +1,4 @@
 ---
-
 name: Get a self-hosted runner for an organization
 example: octokit.rest.actions.getSelfHostedRunnerForOrg({ org, runner_id })
 route: GET /orgs/{org}/actions/runners/{runner_id}

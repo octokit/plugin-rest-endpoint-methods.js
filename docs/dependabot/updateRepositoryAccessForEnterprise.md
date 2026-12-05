@@ -1,5 +1,4 @@
 ---
-
 name: Updates Dependabot's repository access list for an enterprise
 example: octokit.rest.dependabot.updateRepositoryAccessForEnterprise({ enterprise })
 route: PATCH /enterprises/{enterprise}/dependabot/repository-access

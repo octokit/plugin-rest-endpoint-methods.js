@@ -1,5 +1,4 @@
 ---
-
 name: List teams
 example: octokit.rest.teams.list({ org })
 route: GET /orgs/{org}/teams

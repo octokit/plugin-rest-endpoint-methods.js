@@ -1,5 +1,4 @@
 ---
-
 name: List the people a user follows
 example: octokit.rest.users.listFollowingForUser({ username })
 route: GET /users/{username}/following
@@ -10,6 +9,8 @@ type: API method
 # List the people a user follows
 
 Lists the people who the specified user follows.
+
+If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint returns an empty list unless the request is authenticated as that user. A request authenticated as the specified user returns the list even if the token has no OAuth scopes.
 
 ```js
 octokit.rest.users.listFollowingForUser({

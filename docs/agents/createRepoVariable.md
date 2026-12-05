@@ -1,5 +1,4 @@
 ---
-
 name: Create a repository variable
 example: octokit.rest.agents.createRepoVariable({ owner, repo, name, value })
 route: POST /repos/{owner}/{repo}/agents/variables

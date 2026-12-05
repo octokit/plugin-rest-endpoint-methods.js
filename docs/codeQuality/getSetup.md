@@ -1,5 +1,4 @@
 ---
-
 name: Get a code quality setup configuration
 example: octokit.rest.codeQuality.getSetup({ owner, repo })
 route: GET /repos/{owner}/{repo}/code-quality/setup

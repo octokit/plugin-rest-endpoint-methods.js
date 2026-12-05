@@ -1,5 +1,4 @@
 ---
-
 name: Add users to the pull request creation cap bypass list for a repository
 example: octokit.rest.interactions.setPullRequestBypassListForRepo({ owner, repo, users })
 route: PUT /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list

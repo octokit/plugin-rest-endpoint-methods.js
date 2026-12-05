@@ -1,5 +1,4 @@
 ---
-
 name: Update a budget for an organization
 example: octokit.rest.billing.updateBudgetOrg({ org, budget_id })
 route: PATCH /organizations/{org}/settings/billing/budgets/{budget_id}
@@ -62,38 +61,12 @@ Whether alerts are enabled for this budget. Ignored for user-scopes as alerting 
 Array of user login names who will receive alerts. Ignored for user-scopes as alerting is always disabled for them.
 
 </td></tr>
-<tr><td>budget_scope</td><td>no</td><td>
+<tr><td>expires_at</td><td>no</td><td>
 
-The scope of the budget for this organization.
+The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
+If not set, the budget will not expire. Setting to `null` or `0` will remove the expiration date from a budget if set.
 
-- `organization`: Apply the budget to the organization.
-- `repository`: Apply the budget to a specific repository in the organization.
-- `multi_user_customer`: Apply a universal budget to all users in the organization.
-- `user`: Apply the budget to a single user in the organization.
-
-</td></tr>
-<tr><td>budget_entity_name</td><td>no</td><td>
-
-The name of the entity to apply the budget to
-
-</td></tr>
-<tr><td>budget_type</td><td>no</td><td>
-
-The type of pricing model used by the budget. Determines how `budget_product_sku` is interpreted.
-
-- `BundlePricing`: Covers all AI credit SKUs. Set `budget_product_sku` to `ai_credits`.
-- `ProductPricing`: Covers all SKUs that belong to a product. Set `budget_product_sku` to a product such as `actions` or `packages`.
-- `SkuPricing`: Covers a single, specific SKU. Set `budget_product_sku` to a SKU such as `actions_linux`.
-
-</td></tr>
-<tr><td>budget_product_sku</td><td>no</td><td>
-
-A single product or SKU that will be covered in the budget
-
-</td></tr>
-<tr><td>user</td><td>no</td><td>
-
-The username of the user for `user` scope budgets.
+Only supported for existing user-scoped budgets.
 
 </td></tr>
   </tbody>

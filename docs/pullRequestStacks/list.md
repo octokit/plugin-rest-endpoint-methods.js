@@ -1,5 +1,4 @@
 ---
-
 name: List pull request stacks
 example: octokit.rest.pullRequestStacks.list({ owner, repo })
 route: GET /repos/{owner}/{repo}/stacks

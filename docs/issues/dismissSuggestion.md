@@ -1,5 +1,4 @@
 ---
-
 name: Dismiss an issue suggestion
 example: octokit.rest.issues.dismissSuggestion({ owner, repo, issue_number, suggestion_id })
 route: POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss

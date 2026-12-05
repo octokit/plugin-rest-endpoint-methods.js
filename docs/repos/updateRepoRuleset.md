@@ -1,7 +1,6 @@
 ---
-
 name: Update a repository ruleset
-example: octokit.rest.repos.updateRepoRuleset({ owner, repo, ruleset_id, bypass_actors[].actor_type, rules[].type, rules[].parameters.update_allows_fetch_and_merge, rules[].parameters.check_response_timeout_minutes, rules[].parameters.grouping_strategy, rules[].parameters.max_entries_to_build, rules[].parameters.max_entries_to_merge, rules[].parameters.merge_method, rules[].parameters.min_entries_to_merge, rules[].parameters.min_entries_to_merge_wait_minutes, rules[].parameters.required_deployment_environments, rules[].parameters.dismiss_stale_reviews_on_push, rules[].parameters.dismissal_restriction.allowed_actors[].id, rules[].parameters.dismissal_restriction.allowed_actors[].type, rules[].parameters.dismissal_restriction.enabled, rules[].parameters.require_code_owner_review, rules[].parameters.require_last_push_approval, rules[].parameters.required_approving_review_count, rules[].parameters.required_review_thread_resolution, rules[].parameters.required_reviewers[].file_patterns, rules[].parameters.required_reviewers[].minimum_approvals, rules[].parameters.required_reviewers[].reviewer, rules[].parameters.required_reviewers[].reviewer.id, rules[].parameters.required_reviewers[].reviewer.type, rules[].parameters.required_status_checks, rules[].parameters.required_status_checks[].context, rules[].parameters.strict_required_status_checks_policy, rules[].parameters.operator, rules[].parameters.pattern, rules[].parameters.workflows, rules[].parameters.workflows[].path, rules[].parameters.workflows[].repository_id, rules[].parameters.code_scanning_tools, rules[].parameters.code_scanning_tools[].alerts_threshold, rules[].parameters.code_scanning_tools[].security_alerts_threshold, rules[].parameters.code_scanning_tools[].tool, rules[].parameters.restricted_file_paths, rules[].parameters.max_file_path_length, rules[].parameters.restricted_file_extensions, rules[].parameters.max_file_size })
+example: octokit.rest.repos.updateRepoRuleset({ owner, repo, ruleset_id, bypass_actors[].actor_type, rules[].type, rules[].parameters.update_allows_fetch_and_merge, rules[].parameters.check_response_timeout_minutes, rules[].parameters.grouping_strategy, rules[].parameters.max_entries_to_build, rules[].parameters.max_entries_to_merge, rules[].parameters.merge_method, rules[].parameters.min_entries_to_merge, rules[].parameters.min_entries_to_merge_wait_minutes, rules[].parameters.required_deployment_environments, rules[].parameters.dismiss_stale_reviews_on_push, rules[].parameters.dismissal_restriction.allowed_actors[].id, rules[].parameters.dismissal_restriction.allowed_actors[].type, rules[].parameters.dismissal_restriction.enabled, rules[].parameters.require_code_owner_review, rules[].parameters.require_last_push_approval, rules[].parameters.required_approving_review_count, rules[].parameters.required_review_thread_resolution, rules[].parameters.required_reviewers[].file_patterns, rules[].parameters.required_reviewers[].minimum_approvals, rules[].parameters.required_reviewers[].reviewer, rules[].parameters.required_reviewers[].reviewer.id, rules[].parameters.required_reviewers[].reviewer.type, rules[].parameters.required_status_checks, rules[].parameters.required_status_checks[].context, rules[].parameters.strict_required_status_checks_policy, rules[].parameters.operator, rules[].parameters.pattern, rules[].parameters.workflows, rules[].parameters.workflows[].path, rules[].parameters.workflows[].repository_id, rules[].parameters.code_scanning_tools, rules[].parameters.code_scanning_tools[].alerts_threshold, rules[].parameters.code_scanning_tools[].security_alerts_threshold, rules[].parameters.code_scanning_tools[].tool, rules[].parameters.severity, rules[].parameters.restricted_file_paths, rules[].parameters.max_file_path_length, rules[].parameters.restricted_file_extensions, rules[].parameters.max_file_size })
 route: PUT /repos/{owner}/{repo}/rulesets/{ruleset_id}
 scope: repos
 type: API method
@@ -52,6 +51,7 @@ rules[].parameters.code_scanning_tools,
 rules[].parameters.code_scanning_tools[].alerts_threshold,
 rules[].parameters.code_scanning_tools[].security_alerts_threshold,
 rules[].parameters.code_scanning_tools[].tool,
+rules[].parameters.severity,
 rules[].parameters.restricted_file_paths,
 rules[].parameters.max_file_path_length,
 rules[].parameters.restricted_file_extensions,
@@ -370,6 +370,21 @@ The severity level at which code scanning results that raise security alerts blo
 <tr><td>rules[].parameters.code_scanning_tools[].tool</td><td>yes</td><td>
 
 The name of a code scanning tool
+
+</td></tr>
+<tr><td>rules[].parameters.severity</td><td>yes</td><td>
+
+The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+
+</td></tr>
+<tr><td>rules[].parameters.max_coverage_drop</td><td>no</td><td>
+
+The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.
+
+</td></tr>
+<tr><td>rules[].parameters.minimum_coverage</td><td>no</td><td>
+
+The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.
 
 </td></tr>
 <tr><td>rules[].parameters.review_draft_pull_requests</td><td>no</td><td>

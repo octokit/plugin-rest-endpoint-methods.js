@@ -1,5 +1,4 @@
 ---
-
 name: Get a gist
 example: octokit.rest.gists.get({ gist_id })
 route: GET /gists/{gist_id}

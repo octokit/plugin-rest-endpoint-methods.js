@@ -1,5 +1,4 @@
 ---
-
 name: Update pull request creation cap for an org
 example: octokit.rest.interactions.updatePullRequestCreationCapForOrg({ org, enabled })
 route: PATCH /orgs/{org}/interaction-limits/pulls/creation-cap
@@ -46,6 +45,11 @@ Whether the pull request creation cap is enabled
 <tr><td>max_open_pull_requests</td><td>no</td><td>
 
 The maximum number of open pull requests a user can have at one time
+
+</td></tr>
+<tr><td>include_drafts</td><td>no</td><td>
+
+Whether draft pull requests count toward the pull request creation cap
 
 </td></tr>
   </tbody>

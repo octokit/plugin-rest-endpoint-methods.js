@@ -1,5 +1,4 @@
 ---
-
 name: Pin an issue comment
 example: octokit.rest.issues.pinComment({ owner, repo, comment_id })
 route: PUT /repos/{owner}/{repo}/issues/comments/{comment_id}/pin

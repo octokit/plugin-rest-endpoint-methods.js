@@ -1,5 +1,4 @@
 ---
-
 name: Set selected repositories for Copilot cloud agent in an organization
 example: octokit.rest.copilot.setCopilotCodingAgentSelectedRepositoriesForOrganization({ org, selected_repository_ids })
 route: PUT /orgs/{org}/copilot/coding-agent/permissions/repositories

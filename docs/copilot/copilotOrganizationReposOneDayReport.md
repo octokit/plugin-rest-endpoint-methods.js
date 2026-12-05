@@ -1,5 +1,4 @@
 ---
-
 name: Get Copilot organization repository report for a specific day
 example: octokit.rest.copilot.copilotOrganizationReposOneDayReport({ org, day })
 route: GET /orgs/{org}/copilot/metrics/reports/repos-1-day

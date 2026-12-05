@@ -1,5 +1,4 @@
 ---
-
 name: Create an artifact deployment record
 example: octokit.rest.orgs.createArtifactDeploymentRecord({ org, name, digest, status, logical_environment, deployment_name })
 route: POST /orgs/{org}/artifacts/metadata/deployment-record

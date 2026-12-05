@@ -1,5 +1,4 @@
 ---
-
 name: Get GitHub Actions cache storage limit for a repository
 example: octokit.rest.actions.getActionsCacheStorageLimitForRepository({ owner, repo })
 route: GET /repos/{owner}/{repo}/actions/cache/storage-limit

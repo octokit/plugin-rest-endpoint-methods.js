@@ -1,5 +1,4 @@
 ---
-
 name: List repository variables
 example: octokit.rest.agents.listRepoVariables({ owner, repo })
 route: GET /repos/{owner}/{repo}/agents/variables

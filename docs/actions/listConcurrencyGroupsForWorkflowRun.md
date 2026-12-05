@@ -1,5 +1,4 @@
 ---
-
 name: List concurrency groups for a workflow run
 example: octokit.rest.actions.listConcurrencyGroupsForWorkflowRun({ owner, repo, run_id })
 route: GET /repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups

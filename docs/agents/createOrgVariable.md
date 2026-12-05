@@ -1,5 +1,4 @@
 ---
-
 name: Create an organization variable
 example: octokit.rest.agents.createOrgVariable({ org, name, value, visibility })
 route: POST /orgs/{org}/agents/variables

@@ -1,5 +1,4 @@
 ---
-
 name: Get a gist comment
 example: octokit.rest.gists.getComment({ gist_id, comment_id })
 route: GET /gists/{gist_id}/comments/{comment_id}

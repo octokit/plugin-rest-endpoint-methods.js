@@ -1,5 +1,4 @@
 ---
-
 name: Create an organization repository
 example: octokit.rest.repos.createInOrg({ org, name })
 route: POST /orgs/{org}/repos
@@ -133,7 +132,7 @@ Either `true` to allow automatically deleting head branches when pull requests a
 </td></tr>
 <tr><td>use_squash_pr_title_as_default</td><td>no</td><td>
 
-Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message. **This property is closing down. Please use `squash_merge_commit_title` instead.
+Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message. \*\*This property is closing down. Please use `squash_merge_commit_title` instead.
 
 </td></tr>
 <tr><td>squash_merge_commit_title</td><td>no</td><td>

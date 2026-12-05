@@ -1,5 +1,4 @@
 ---
-
 name: Get a gist revision
 example: octokit.rest.gists.getRevision({ gist_id, sha })
 route: GET /gists/{gist_id}/{sha}

@@ -1,5 +1,4 @@
 ---
-
 name: Lists the repositories Dependabot can access in an organization
 example: octokit.rest.dependabot.repositoryAccessForOrg({ org })
 route: GET /orgs/{org}/dependabot/repository-access

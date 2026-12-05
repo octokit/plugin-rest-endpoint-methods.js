@@ -1,5 +1,4 @@
 ---
-
 name: Update an issue
 example: octokit.rest.issues.update({ owner, repo, issue_number, issue_field_values[].field_id, issue_field_values[].value })
 route: PATCH /repos/{owner}/{repo}/issues/{issue_number}

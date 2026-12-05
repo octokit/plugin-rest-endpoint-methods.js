@@ -1,5 +1,4 @@
 ---
-
 name: Get all budgets for an organization
 example: octokit.rest.billing.getAllBudgetsOrg({ org })
 route: GET /organizations/{org}/settings/billing/budgets
