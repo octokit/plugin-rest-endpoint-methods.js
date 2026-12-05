@@ -1,7 +1,8 @@
 ---
+
 name: Updates Dependabot's repository access list for an organization
 example: octokit.rest.dependabot.updateRepositoryAccessForOrg({ org })
-route: PATCH /organizations/{org}/dependabot/repository-access
+route: PATCH /orgs/{org}/dependabot/repository-access
 scope: dependabot
 type: API method
 ---
@@ -13,6 +14,8 @@ Updates repositories according to the list of repositories that organization adm
 > [!NOTE]
 > This operation supports both server-to-server and user-to-server access.
 > Unauthorized users will not see the existence of this endpoint.
+
+OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
 **Example request body:**
 

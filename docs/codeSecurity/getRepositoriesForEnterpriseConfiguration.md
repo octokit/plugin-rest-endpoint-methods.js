@@ -1,4 +1,5 @@
 ---
+
 name: Get repositories associated with an enterprise code security configuration
 example: octokit.rest.codeSecurity.getRepositoriesForEnterpriseConfiguration({ enterprise, configuration_id })
 route: GET /enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories
@@ -61,7 +62,7 @@ A cursor, as given in the [Link header](https://docs.github.com/rest/guides/usin
 
 A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.
 
-Can be: `all`, `attached`, `attaching`, `removed`, `enforced`, `failed`, `updating`, `removed_by_enterprise`
+Can be: `all`, `attached`, `attaching`, `removed`, `enforced`, `failed`, `updating`, `removed_by_enterprise`, `enterprise_enforced`
 
 </td></tr>
   </tbody>

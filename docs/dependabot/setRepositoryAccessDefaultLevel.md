@@ -1,7 +1,8 @@
 ---
+
 name: Set the default repository access level for Dependabot
 example: octokit.rest.dependabot.setRepositoryAccessDefaultLevel({ org, default_level })
-route: PUT /organizations/{org}/dependabot/repository-access/default-level
+route: PUT /orgs/{org}/dependabot/repository-access/default-level
 scope: dependabot
 type: API method
 ---
@@ -16,6 +17,8 @@ Sets the default level of repository access Dependabot will have while performin
 Unauthorized users will not see the existence of this endpoint.
 
 This operation supports both server-to-server and user-to-server access.
+
+OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
 ```js
 octokit.rest.dependabot.setRepositoryAccessDefaultLevel({

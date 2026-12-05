@@ -1,4 +1,5 @@
 ---
+
 name: Attach a configuration to repositories
 example: octokit.rest.codeSecurity.attachConfiguration({ org, configuration_id, scope })
 route: POST /orgs/{org}/code-security/configurations/{configuration_id}/attach
@@ -14,7 +15,11 @@ If insufficient GHAS licenses are available to attach the configuration to a rep
 
 The authenticated user must be an administrator or security manager for the organization to use this endpoint.
 
-OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+Directly applying an enterprise-enforced configuration also requires permission to manage the enterprise's code security settings. Without it, the request returns `403` and no repositories change.
+
+When applying a different configuration, repositories with active enterprise-enforced attachments are skipped unless the authenticated user can manage the enterprise's code security settings; the remaining repositories are updated. The request still returns `202` if every repository is skipped.
+
+OAuth app tokens and classic PATs require the `write:org` scope. Directly applying an enterprise-enforced configuration also requires `admin:enterprise` and is not supported by fine-grained PATs or GitHub App access tokens.
 
 ```js
 octokit.rest.codeSecurity.attachConfiguration({

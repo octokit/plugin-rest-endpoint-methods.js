@@ -1,4 +1,5 @@
 ---
+
 name: List repositories starred by a user
 example: octokit.rest.activity.listReposStarredByUser({ username })
 route: GET /users/{username}/starred
@@ -9,6 +10,8 @@ type: API method
 # List repositories starred by a user
 
 Lists repositories a user has starred.
+
+If the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint returns an empty list unless the request is authenticated as that user. A request authenticated as the specified user returns starred repositories visible to the token even if the token has no OAuth scopes.
 
 This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
 

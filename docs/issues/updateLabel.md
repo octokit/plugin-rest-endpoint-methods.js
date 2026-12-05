@@ -1,4 +1,5 @@
 ---
+
 name: Update a label
 example: octokit.rest.issues.updateLabel({ owner, repo, name })
 route: PATCH /repos/{owner}/{repo}/labels/{name}
@@ -55,6 +56,11 @@ The [hexadecimal color code](http://www.color-hex.com/) for the label, without t
 <tr><td>description</td><td>no</td><td>
 
 A short description of the label. Must be 100 characters or fewer.
+
+</td></tr>
+<tr><td>archived</td><td>no</td><td>
+
+Whether to archive or unarchive the label. Archived labels cannot be added to issues or pull requests. For more information, see "[Archiving labels](https://docs.github.com/issues/organizing-your-work-with-labels/managing-labels)."
 
 </td></tr>
   </tbody>
