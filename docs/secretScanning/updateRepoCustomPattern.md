@@ -1,4 +1,5 @@
 ---
+
 name: Update a repository custom pattern
 example: octokit.rest.secretScanning.updateRepoCustomPattern({ owner, repo, pattern_id, custom_pattern_version })
 route: PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}

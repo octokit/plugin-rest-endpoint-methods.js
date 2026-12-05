@@ -1,4 +1,5 @@
 ---
+
 name: Update the AI Scan setting for an organization
 example: octokit.rest.codeScanning.updateAiScanEnablementForOrg({ org })
 route: PATCH /orgs/{org}/code-scanning/ai-scan

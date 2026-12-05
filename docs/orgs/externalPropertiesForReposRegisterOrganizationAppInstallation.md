@@ -1,4 +1,5 @@
 ---
+
 name: Register an app installation for external custom properties
 example: octokit.rest.orgs.externalPropertiesForReposRegisterOrganizationAppInstallation({ org, display_name })
 route: POST /orgs/{org}/properties/installations

@@ -1,4 +1,5 @@
 ---
+
 name: Get the hash algorithm for a repository
 example: octokit.rest.repos.getHashAlgorithm({ owner, repo })
 route: GET /repos/{owner}/{repo}/hash-algorithm

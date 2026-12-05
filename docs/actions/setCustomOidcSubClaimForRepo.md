@@ -1,4 +1,5 @@
 ---
+
 name: Set the customization template for an OIDC subject claim for a repository
 example: octokit.rest.actions.setCustomOidcSubClaimForRepo({ owner, repo, use_default })
 route: PUT /repos/{owner}/{repo}/actions/oidc/customization/sub

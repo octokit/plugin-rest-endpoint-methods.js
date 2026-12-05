@@ -1,4 +1,5 @@
 ---
+
 name: Get AI Scan enablement for a repository
 example: octokit.rest.codeScanning.getAiScanEnablement({ owner, repo })
 route: GET /repos/{owner}/{repo}/code-scanning/ai-scan

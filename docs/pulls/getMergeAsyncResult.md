@@ -1,4 +1,5 @@
 ---
+
 name: Get the result of an asynchronous merge
 example: octokit.rest.pulls.getMergeAsyncResult({ owner, repo, pull_number, uuid })
 route: GET /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}

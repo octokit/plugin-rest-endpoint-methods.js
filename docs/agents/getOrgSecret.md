@@ -1,4 +1,5 @@
 ---
+
 name: Get an organization secret
 example: octokit.rest.agents.getOrgSecret({ org, secret_name })
 route: GET /orgs/{org}/agents/secrets/{secret_name}

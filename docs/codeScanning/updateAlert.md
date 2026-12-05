@@ -1,4 +1,5 @@
 ---
+
 name: Update a code scanning alert
 example: octokit.rest.codeScanning.updateAlert({ owner, repo, alert_number })
 route: PATCH /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}

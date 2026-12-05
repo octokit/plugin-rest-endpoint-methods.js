@@ -1,4 +1,5 @@
 ---
+
 name: Update a repository Actions policy
 example: octokit.rest.actions.updateRepoActionsPolicy({ owner, repo, policy_id, rules[].type, rules[].parameters.allowed_actors, rules[].parameters.allowed_actors[].id, rules[].parameters.allowed_actors[].type, rules[].parameters.allowed_events })
 route: PUT /repos/{owner}/{repo}/actions/policies/{policy_id}

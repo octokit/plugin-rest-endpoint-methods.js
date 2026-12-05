@@ -1,4 +1,5 @@
 ---
+
 name: Add a related issue
 example: octokit.rest.issues.addRelatesTo({ owner, repo, issue_number, issue_id })
 route: POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to

@@ -1,4 +1,5 @@
 ---
+
 name: Fetch a software bill of materials (SBOM) for a repository.
 example: octokit.rest.dependencyGraph.fetchSbomReport({ owner, repo, sbom_uuid })
 route: GET /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}

@@ -1,4 +1,5 @@
 ---
+
 name: Get a repository Actions policy
 example: octokit.rest.actions.getRepoActionsPolicy({ owner, repo, policy_id })
 route: GET /repos/{owner}/{repo}/actions/policies/{policy_id}

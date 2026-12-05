@@ -1,4 +1,5 @@
 ---
+
 name: Update a custom code security configuration for an enterprise
 example: octokit.rest.codeSecurity.updateEnterpriseConfiguration({ enterprise, configuration_id })
 route: PATCH /enterprises/{enterprise}/code-security/configurations/{configuration_id}

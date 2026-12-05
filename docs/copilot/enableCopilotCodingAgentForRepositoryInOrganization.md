@@ -1,4 +1,5 @@
 ---
+
 name: Enable a repository for Copilot cloud agent in an organization
 example: octokit.rest.copilot.enableCopilotCodingAgentForRepositoryInOrganization({ org, repository_id })
 route: PUT /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}

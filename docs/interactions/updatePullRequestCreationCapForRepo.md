@@ -1,4 +1,5 @@
 ---
+
 name: Update pull request creation cap for a repository
 example: octokit.rest.interactions.updatePullRequestCreationCapForRepo({ owner, repo, enabled })
 route: PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap

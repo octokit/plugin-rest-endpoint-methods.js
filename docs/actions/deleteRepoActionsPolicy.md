@@ -1,4 +1,5 @@
 ---
+
 name: Delete a repository Actions policy
 example: octokit.rest.actions.deleteRepoActionsPolicy({ owner, repo, policy_id })
 route: DELETE /repos/{owner}/{repo}/actions/policies/{policy_id}

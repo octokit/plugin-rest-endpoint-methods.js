@@ -1,4 +1,5 @@
 ---
+
 name: Get pull request creation cap bypass list for a repository
 example: octokit.rest.interactions.getPullRequestBypassListForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list

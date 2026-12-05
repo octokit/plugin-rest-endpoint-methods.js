@@ -1,4 +1,5 @@
 ---
+
 name: Set the default repository access level for Dependabot in an enterprise
 example: octokit.rest.dependabot.setRepositoryAccessDefaultLevelForEnterprise({ enterprise, default_level })
 route: PUT /enterprises/{enterprise}/dependabot/repository-access/default-level

@@ -28,7 +28,7 @@
     "@octokit/types": "^18.0.0"
   },
   "devDependencies": {
-    "@octokit/core": "^7.0.7",
+    "@octokit/core": "^7.0.8",
     "@octokit/tsconfig": "^4.0.0",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.0.0",

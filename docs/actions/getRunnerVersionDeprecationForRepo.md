@@ -1,4 +1,5 @@
 ---
+
 name: Get runner version end-of-life schedule for a repository
 example: octokit.rest.actions.getRunnerVersionDeprecationForRepo({ owner, repo, version })
 route: GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}

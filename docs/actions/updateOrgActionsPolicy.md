@@ -1,4 +1,5 @@
 ---
+
 name: Update an organization Actions policy
 example: octokit.rest.actions.updateOrgActionsPolicy({ org, policy_id, rules[].type, rules[].parameters.allowed_actors, rules[].parameters.allowed_actors[].id, rules[].parameters.allowed_actors[].type, rules[].parameters.allowed_events })
 route: PUT /orgs/{org}/actions/policies/{policy_id}

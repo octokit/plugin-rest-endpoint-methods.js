@@ -1,4 +1,5 @@
 ---
+
 name: Create a scoped access token
 example: octokit.rest.apps.scopeToken({ client_id, access_token })
 route: POST /applications/{client_id}/token/scoped

@@ -1,4 +1,5 @@
 ---
+
 name: Get all external custom properties for a GitHub App installation in an organization
 example: octokit.rest.orgs.externalPropertiesForReposGetOrganizationDefinitions({ org })
 route: GET /orgs/{org}/properties/installations/schema

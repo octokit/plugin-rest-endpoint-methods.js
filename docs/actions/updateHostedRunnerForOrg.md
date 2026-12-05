@@ -1,4 +1,5 @@
 ---
+
 name: Update a GitHub-hosted runner for an organization
 example: octokit.rest.actions.updateHostedRunnerForOrg({ org, hosted_runner_id })
 route: PATCH /orgs/{org}/actions/hosted-runners/{hosted_runner_id}
@@ -41,7 +42,7 @@ Unique identifier of the GitHub-hosted runner.
 </td></tr>
 <tr><td>name</td><td>no</td><td>
 
-Name of the runner. Must be between 1 and 64 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '\_'.
+Name of the runner. Must be between 1 and 64 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
 
 </td></tr>
 <tr><td>runner_group_id</td><td>no</td><td>

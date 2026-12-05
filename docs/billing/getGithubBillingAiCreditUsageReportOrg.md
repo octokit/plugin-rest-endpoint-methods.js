@@ -1,4 +1,5 @@
 ---
+
 name: Get billing AI credit usage report for an organization
 example: octokit.rest.billing.getGithubBillingAiCreditUsageReportOrg({ org })
 route: GET /organizations/{org}/settings/billing/ai_credit/usage

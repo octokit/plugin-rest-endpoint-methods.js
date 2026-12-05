@@ -1,4 +1,5 @@
 ---
+
 name: List Dependabot alerts for a repository
 example: octokit.rest.dependabot.listAlertsForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/dependabot/alerts

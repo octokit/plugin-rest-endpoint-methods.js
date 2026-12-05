@@ -1,4 +1,5 @@
 ---
+
 name: Create a code security configuration for an enterprise
 example: octokit.rest.codeSecurity.createConfigurationForEnterprise({ enterprise, name })
 route: POST /enterprises/{enterprise}/code-security/configurations

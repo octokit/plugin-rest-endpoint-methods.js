@@ -1,4 +1,5 @@
 ---
+
 name: Get repository star history
 example: octokit.rest.activity.getStargazerHistoryForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/stargazers/history

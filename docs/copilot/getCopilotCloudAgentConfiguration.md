@@ -1,4 +1,5 @@
 ---
+
 name: Get Copilot cloud agent configuration for a repository
 example: octokit.rest.copilot.getCopilotCloudAgentConfiguration({ owner, repo })
 route: GET /repos/{owner}/{repo}/copilot/cloud-agent/configuration

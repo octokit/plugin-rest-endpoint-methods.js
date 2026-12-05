@@ -1,4 +1,5 @@
 ---
+
 name: Request generation of a software bill of materials (SBOM) for a repository.
 example: octokit.rest.dependencyGraph.generateSbomReport({ owner, repo })
 route: GET /repos/{owner}/{repo}/dependency-graph/sbom/generate-report

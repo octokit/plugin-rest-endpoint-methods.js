@@ -1,4 +1,5 @@
 ---
+
 name: Update an organization custom pattern
 example: octokit.rest.secretScanning.updateOrgCustomPattern({ org, pattern_id, custom_pattern_version })
 route: PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}

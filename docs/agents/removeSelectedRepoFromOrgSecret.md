@@ -1,4 +1,5 @@
 ---
+
 name: Remove selected repository from an organization secret
 example: octokit.rest.agents.removeSelectedRepoFromOrgSecret({ org, secret_name, repository_id })
 route: DELETE /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}

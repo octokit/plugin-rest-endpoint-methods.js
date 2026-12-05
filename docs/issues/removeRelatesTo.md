@@ -1,4 +1,5 @@
 ---
+
 name: Remove a related issue
 example: octokit.rest.issues.removeRelatesTo({ owner, repo, issue_number, issue_id })
 route: DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}

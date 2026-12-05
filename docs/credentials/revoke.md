@@ -1,4 +1,5 @@
 ---
+
 name: Revoke a list of credentials
 example: octokit.rest.credentials.revoke({ credentials })
 route: POST /credentials/revoke

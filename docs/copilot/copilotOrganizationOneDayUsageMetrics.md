@@ -1,4 +1,5 @@
 ---
+
 name: Get Copilot organization usage metrics for a specific day
 example: octokit.rest.copilot.copilotOrganizationOneDayUsageMetrics({ org, day })
 route: GET /orgs/{org}/copilot/metrics/reports/organization-1-day

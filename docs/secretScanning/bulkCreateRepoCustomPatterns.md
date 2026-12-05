@@ -1,4 +1,5 @@
 ---
+
 name: Bulk create repository custom patterns
 example: octokit.rest.secretScanning.bulkCreateRepoCustomPatterns({ owner, repo, patterns, patterns[].name, patterns[].pattern })
 route: POST /repos/{owner}/{repo}/secret-scanning/custom-patterns

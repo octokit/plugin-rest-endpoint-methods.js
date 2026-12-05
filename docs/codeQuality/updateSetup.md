@@ -1,4 +1,5 @@
 ---
+
 name: Update a code quality setup configuration
 example: octokit.rest.codeQuality.updateSetup({ owner, repo })
 route: PATCH /repos/{owner}/{repo}/code-quality/setup

@@ -1,4 +1,5 @@
 ---
+
 name: Create an installation access token for an app
 example: octokit.rest.apps.createInstallationAccessToken({ installation_id })
 route: POST /app/installations/{installation_id}/access_tokens

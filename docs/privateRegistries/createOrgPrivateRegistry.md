@@ -1,4 +1,5 @@
 ---
+
 name: Create a private registry for an organization
 example: octokit.rest.privateRegistries.createOrgPrivateRegistry({ org, registry_type, url, visibility })
 route: POST /orgs/{org}/private-registries

@@ -1,4 +1,5 @@
 ---
+
 name: Bulk delete repository custom patterns
 example: octokit.rest.secretScanning.bulkDeleteRepoCustomPatterns({ owner, repo, patterns, patterns[].pattern_id })
 route: DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns

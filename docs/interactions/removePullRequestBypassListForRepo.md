@@ -1,4 +1,5 @@
 ---
+
 name: Remove users from the pull request creation cap bypass list for a repository
 example: octokit.rest.interactions.removePullRequestBypassListForRepo({ owner, repo, users })
 route: DELETE /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list

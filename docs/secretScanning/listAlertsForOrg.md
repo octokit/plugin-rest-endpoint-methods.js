@@ -1,4 +1,5 @@
 ---
+
 name: List secret scanning alerts for an organization
 example: octokit.rest.secretScanning.listAlertsForOrg({ org })
 route: GET /orgs/{org}/secret-scanning/alerts

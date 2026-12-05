@@ -1,4 +1,5 @@
 ---
+
 name: Detach configurations from repositories
 example: octokit.rest.codeSecurity.detachConfiguration({ org, selected_repository_ids })
 route: DELETE /orgs/{org}/code-security/configurations/detach

@@ -1,4 +1,5 @@
 ---
+
 name: List repository custom patterns
 example: octokit.rest.secretScanning.listRepoCustomPatterns({ owner, repo })
 route: GET /repos/{owner}/{repo}/secret-scanning/custom-patterns

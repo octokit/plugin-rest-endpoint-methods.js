@@ -1,4 +1,5 @@
 ---
+
 name: Update a budget for an organization
 example: octokit.rest.billing.updateBudgetOrg({ org, budget_id })
 route: PATCH /organizations/{org}/settings/billing/budgets/{budget_id}

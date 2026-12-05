@@ -1,4 +1,5 @@
 ---
+
 name: Update pull request creation cap for an org
 example: octokit.rest.interactions.updatePullRequestCreationCapForOrg({ org, enabled })
 route: PATCH /orgs/{org}/interaction-limits/pulls/creation-cap

@@ -1,4 +1,5 @@
 ---
+
 name: Update AI Scan enablement for a repository
 example: octokit.rest.codeScanning.updateAiScanEnablement({ owner, repo })
 route: PATCH /repos/{owner}/{repo}/code-scanning/ai-scan

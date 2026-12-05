@@ -1,4 +1,5 @@
 ---
+
 name: Disable a repository for Copilot cloud agent in an organization
 example: octokit.rest.copilot.disableCopilotCodingAgentForRepositoryInOrganization({ org, repository_id })
 route: DELETE /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}

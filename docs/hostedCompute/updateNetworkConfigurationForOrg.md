@@ -1,4 +1,5 @@
 ---
+
 name: Update a hosted compute network configuration for an organization
 example: octokit.rest.hostedCompute.updateNetworkConfigurationForOrg({ org, network_configuration_id })
 route: PATCH /orgs/{org}/settings/network-configurations/{network_configuration_id}
@@ -42,7 +43,7 @@ Unique identifier of the hosted compute network configuration.
 </td></tr>
 <tr><td>name</td><td>no</td><td>
 
-Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '\_'.
+Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
 
 </td></tr>
 <tr><td>compute_service</td><td>no</td><td>

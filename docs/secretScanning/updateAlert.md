@@ -1,4 +1,5 @@
 ---
+
 name: Update a secret scanning alert
 example: octokit.rest.secretScanning.updateAlert({ owner, repo, alert_number })
 route: PATCH /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}

@@ -1,4 +1,5 @@
 ---
+
 name: Get GitHub meta information
 example: octokit.rest.meta.get()
 route: GET /meta

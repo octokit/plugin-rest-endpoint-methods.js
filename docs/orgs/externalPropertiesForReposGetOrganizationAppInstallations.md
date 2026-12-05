@@ -1,4 +1,5 @@
 ---
+
 name: Get registered app installations for external custom properties
 example: octokit.rest.orgs.externalPropertiesForReposGetOrganizationAppInstallations({ org })
 route: GET /orgs/{org}/properties/installations

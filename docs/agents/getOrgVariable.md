@@ -1,4 +1,5 @@
 ---
+
 name: Get an organization variable
 example: octokit.rest.agents.getOrgVariable({ org, name })
 route: GET /orgs/{org}/agents/variables/{name}

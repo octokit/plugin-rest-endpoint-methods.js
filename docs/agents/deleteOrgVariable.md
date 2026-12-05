@@ -1,4 +1,5 @@
 ---
+
 name: Delete an organization variable
 example: octokit.rest.agents.deleteOrgVariable({ org, name })
 route: DELETE /orgs/{org}/agents/variables/{name}

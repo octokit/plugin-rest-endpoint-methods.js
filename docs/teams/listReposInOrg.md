@@ -1,4 +1,5 @@
 ---
+
 name: List team repositories
 example: octokit.rest.teams.listReposInOrg({ org, team_slug })
 route: GET /orgs/{org}/teams/{team_slug}/repos

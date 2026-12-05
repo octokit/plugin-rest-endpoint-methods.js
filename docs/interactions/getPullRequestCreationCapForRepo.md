@@ -1,4 +1,5 @@
 ---
+
 name: Get pull request creation cap for a repository
 example: octokit.rest.interactions.getPullRequestCreationCapForRepo({ owner, repo })
 route: GET /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap

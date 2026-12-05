@@ -1,4 +1,5 @@
 ---
+
 name: Get Copilot users usage metrics
 example: octokit.rest.copilot.copilotUsersUsageMetrics({ enterprise })
 route: GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest

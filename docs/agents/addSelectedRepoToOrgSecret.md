@@ -1,4 +1,5 @@
 ---
+
 name: Add selected repository to an organization secret
 example: octokit.rest.agents.addSelectedRepoToOrgSecret({ org, secret_name, repository_id })
 route: PUT /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}

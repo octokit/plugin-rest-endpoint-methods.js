@@ -1,4 +1,5 @@
 ---
+
 name: List issue types for a repository
 example: octokit.rest.repos.listIssueTypes({ owner, repo })
 route: GET /repos/{owner}/{repo}/issue-types

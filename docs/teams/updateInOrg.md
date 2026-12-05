@@ -1,4 +1,5 @@
 ---
+
 name: Update a team
 example: octokit.rest.teams.updateInOrg({ org, team_slug })
 route: PATCH /orgs/{org}/teams/{team_slug}

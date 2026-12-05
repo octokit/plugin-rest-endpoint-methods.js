@@ -1,4 +1,5 @@
 ---
+
 name: Create or update a custom property for an organization
 example: octokit.rest.orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinition({ org, custom_property_name, value_type })
 route: PUT /orgs/{org}/properties/schema/{custom_property_name}

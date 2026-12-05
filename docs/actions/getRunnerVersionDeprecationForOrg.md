@@ -1,4 +1,5 @@
 ---
+
 name: Get runner version end-of-life schedule for an organization
 example: octokit.rest.actions.getRunnerVersionDeprecationForOrg({ org, version })
 route: GET /orgs/{org}/actions/runners/deprecations/{version}

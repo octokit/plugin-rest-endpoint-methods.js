@@ -1,4 +1,5 @@
 ---
+
 name: Get an organization Actions policy
 example: octokit.rest.actions.getOrgActionsPolicy({ org, policy_id })
 route: GET /orgs/{org}/actions/policies/{policy_id}

@@ -1,4 +1,5 @@
 ---
+
 name: Update a repository
 example: octokit.rest.repos.update({ owner, repo, security_and_analysis.secret_scanning_delegated_bypass_options.reviewers[].reviewer_id, security_and_analysis.secret_scanning_delegated_bypass_options.reviewers[].reviewer_type })
 route: PATCH /repos/{owner}/{repo}
@@ -257,7 +258,7 @@ Either `true` to always allow a pull request head branch that is behind its base
 </td></tr>
 <tr><td>use_squash_pr_title_as_default</td><td>no</td><td>
 
-Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message. \*\*This property is closing down. Please use `squash_merge_commit_title` instead.
+Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message. **This property is closing down. Please use `squash_merge_commit_title` instead.
 
 </td></tr>
 <tr><td>squash_merge_commit_title</td><td>no</td><td>

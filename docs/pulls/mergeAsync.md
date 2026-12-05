@@ -1,4 +1,5 @@
 ---
+
 name: Merge a pull request asynchronously
 example: octokit.rest.pulls.mergeAsync({ owner, repo, pull_number })
 route: PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge-async

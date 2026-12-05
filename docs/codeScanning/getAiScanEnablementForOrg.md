@@ -1,4 +1,5 @@
 ---
+
 name: Get the AI Scan setting for an organization
 example: octokit.rest.codeScanning.getAiScanEnablementForOrg({ org })
 route: GET /orgs/{org}/code-scanning/ai-scan

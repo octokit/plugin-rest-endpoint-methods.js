@@ -1,4 +1,5 @@
 ---
+
 name: Delete an OIDC custom property inclusion for an enterprise
 example: octokit.rest.oidc.deleteOidcCustomPropertyInclusionForEnterprise({ enterprise, custom_property_name })
 route: DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}

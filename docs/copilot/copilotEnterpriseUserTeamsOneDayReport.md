@@ -1,4 +1,5 @@
 ---
+
 name: Get Copilot enterprise user-teams report for a specific day
 example: octokit.rest.copilot.copilotEnterpriseUserTeamsOneDayReport({ enterprise, day })
 route: GET /enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day

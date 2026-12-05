@@ -1,4 +1,5 @@
 ---
+
 name: Create an autofix for a code scanning alert
 example: octokit.rest.codeScanning.createAutofix({ owner, repo, alert_number })
 route: POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix

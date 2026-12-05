@@ -1,4 +1,5 @@
 ---
+
 name: Create a repository Actions policy
 example: octokit.rest.actions.createRepoActionsPolicy({ owner, repo, name, enforcement, rules[].type, rules[].parameters.allowed_actors, rules[].parameters.allowed_actors[].id, rules[].parameters.allowed_actors[].type, rules[].parameters.allowed_events })
 route: POST /repos/{owner}/{repo}/actions/policies

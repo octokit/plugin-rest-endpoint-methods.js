@@ -1,4 +1,5 @@
 ---
+
 name: Delete an organization Actions policy
 example: octokit.rest.actions.deleteOrgActionsPolicy({ org, policy_id })
 route: DELETE /orgs/{org}/actions/policies/{policy_id}

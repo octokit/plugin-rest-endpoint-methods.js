@@ -1,4 +1,5 @@
 ---
+
 name: List organization custom patterns
 example: octokit.rest.secretScanning.listOrgCustomPatterns({ org })
 route: GET /orgs/{org}/secret-scanning/custom-patterns

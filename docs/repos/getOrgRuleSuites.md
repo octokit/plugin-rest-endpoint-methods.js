@@ -1,4 +1,5 @@
 ---
+
 name: List organization rule suites
 example: octokit.rest.repos.getOrgRuleSuites({ org })
 route: GET /orgs/{org}/rulesets/rule-suites

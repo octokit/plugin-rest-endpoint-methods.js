@@ -1,4 +1,5 @@
 ---
+
 name: Get a budget by ID for an organization
 example: octokit.rest.billing.getBudgetOrg({ org, budget_id })
 route: GET /organizations/{org}/settings/billing/budgets/{budget_id}

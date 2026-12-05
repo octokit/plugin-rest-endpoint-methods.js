@@ -1,4 +1,5 @@
 ---
+
 name: Remove pull requests from a pull request stack
 example: octokit.rest.pullRequestStacks.unstack({ owner, repo, stack_number })
 route: POST /repos/{owner}/{repo}/stacks/{stack_number}/unstack

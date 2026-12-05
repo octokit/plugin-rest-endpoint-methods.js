@@ -1,4 +1,5 @@
 ---
+
 name: List repositories enabled for Copilot cloud agent in an organization
 example: octokit.rest.copilot.listCopilotCodingAgentSelectedRepositoriesForOrganization({ org })
 route: GET /orgs/{org}/copilot/coding-agent/permissions/repositories

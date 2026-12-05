@@ -1,4 +1,5 @@
 ---
+
 name: Get a repository public key
 example: octokit.rest.agents.getRepoPublicKey({ owner, repo })
 route: GET /repos/{owner}/{repo}/agents/secrets/public-key

@@ -1,4 +1,5 @@
 ---
+
 name: Get Copilot content exclusion rules for an organization
 example: octokit.rest.copilot.copilotContentExclusionForOrganization({ org })
 route: GET /orgs/{org}/copilot/content_exclusion

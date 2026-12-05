@@ -1,4 +1,5 @@
 ---
+
 name: List selected repositories for an organization secret
 example: octokit.rest.agents.listSelectedReposForOrgSecret({ org, secret_name })
 route: GET /orgs/{org}/agents/secrets/{secret_name}/repositories

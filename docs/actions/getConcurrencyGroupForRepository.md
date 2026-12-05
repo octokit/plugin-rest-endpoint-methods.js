@@ -1,4 +1,5 @@
 ---
+
 name: Get a concurrency group for a repository
 example: octokit.rest.actions.getConcurrencyGroupForRepository({ owner, repo, concurrency_group_name })
 route: GET /repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}

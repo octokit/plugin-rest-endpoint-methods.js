@@ -1,4 +1,5 @@
 ---
+
 name: List issues related to an issue
 example: octokit.rest.issues.listRelatesTo({ owner, repo, issue_number })
 route: GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to

@@ -1,4 +1,5 @@
 ---
+
 name: Create a workflow dispatch event
 example: octokit.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id, ref })
 route: POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches

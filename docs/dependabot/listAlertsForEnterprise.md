@@ -1,4 +1,5 @@
 ---
+
 name: List Dependabot alerts for an enterprise
 example: octokit.rest.dependabot.listAlertsForEnterprise({ enterprise })
 route: GET /enterprises/{enterprise}/dependabot/alerts
